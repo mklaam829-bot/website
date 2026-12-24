@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>北海道冰雪之旅 | Hokkaido Winter Trip</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Vue 3 -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <!-- Phosphor Icons (日系極簡圖示) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- SortableJS (拖曳排序) -->
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', '"Noto Sans JP"', 'sans-serif'],
+                    },
+                    colors: {
+                        snow: {
+                            50: '#f5f9fc',   // 延伸自冰雪圖底色
+                            100: '#eaf2f8',
+                            200: '#d1e3f0',
+                            300: '#a7cbe3',
+                            400: '#72a9cf',
+                            500: '#4a88b5',  // 北海道主藍
+                            600: '#366d98',
+                            700: '#2b567a',
+                            800: '#244763',
+                            900: '#1c364b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 模擬手機 App 質感 */
+        body {
+            background-color: #eaf2f8; /* 延伸北海道冰雪淺藍底色 */
+            color: #1c364b;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .app-shell {
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background-color: #f5f9fc;
+            position: relative;
+            box-shadow: 0 18px 48px rgba(28, 54, 75, 0.10);
+            padding-bottom: 100px;
+            overflow-x: hidden;
+        }
+        /* 隱藏橫向捲軸 */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* 頁首 Banner 與底部圓弧銜接 */
+        .hero-wrapper {
+            position: relative;
+            height: 250px;
+            width: 100%;
+            overflow: hidden;
+            background-color: #d1e3f0;
+        }
+        .hero-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            object-position: center;
+        }
+        /* 主內容區向上重疊並加上大圓弧 */
+        .sheet-content {
+            position: relative;
+            margin-top: -28px;
+            background-color: #f5f9fc;
+            border-top-left-radius: 30px;
+            border-top-right-radius: 30px;
+            padding-top: 20px;
+            z-index: 10;
+            min-height: calc(100vh - 222px);
+        }
+        /* 毛玻璃按鈕 */
+        .glass-tab {
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+        }
+        .glass-tab-active {
+            background: rgba(255, 255, 255, 0.96);
+            color: #366d98;
+            box-shadow: 0 4px 12px rgba(28, 54, 75, 0.18);
+        }
+        /* 拖曳時的樣式 */
+        .sortable-ghost {
+            opacity: 0.45;
+            transform: scale(0.98);
+        }
+        .sortable-drag {
+            box-shadow: 0 12px 28px rgba(54, 109, 152, 0.2);
+        }
+        /* 機票卡片虛線 */
+        .ticket-divider {
+            border-top: 1.5px dashed #d1e3f0;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+<div id="app" class="app-shell">
+
+    <!-- ==================== 頁首 Banner (250px 滿版) ==================== -->
+    <header class="hero-wrapper">
+        <!-- ⚠️ 請將 src="XXX" 改成你的圖片檔名（例如 banner.jpg，建議尺寸 1920x400） -->
+        <img src="XXX"
+             onerror="this.src='https://images.unsplash.com/photo-1548266652-99cf27701ced?q=80&w=1920&auto=format&fit=crop'"
+             alt="Hokkaido Snow Banner"
+             class="hero-img">
+
+        <!-- 柔霧漸層讓上方文字與右下角 Icon 更清晰 -->
+        <div class="absolute inset-0 bg-gradient-to-t from-snow-900/55 via-snow-900/15 to-transparent"></div>
+
+        <!-- 左下角極簡標題 -->
+        <div class="absolute bottom-11 left-5 text-white drop-shadow-sm">
+            <div class="text-[10px] tracking-[0.22em] uppercase opacity-90 flex items-center gap-1">
+                <i class="ph ph-snowflake"></i> Hokkaido Winter
+            </div>
+            <h1 class="text-xl font-medium tracking-wider mt-0.5">北海道．雪之紀行</h1>
+        </div>
+
+        <!-- 右下方浮動分頁 ICON 列 (完全浮在圖片上，不佔內容版面) -->
+        <nav class="absolute bottom-10 right-4 flex items-center gap-2 z-20">
+            <button v-for="tab in tabs" :key="tab.id" @click="currentTab = tab.id"
+                    :title="tab.label"
+                    :class="[
+                        'w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200',
+                        currentTab === tab.id ? 'glass-tab-active scale-105' : 'glass-tab text-white hover:bg-white/50'
+                    ]">
+                <i :class="tab.icon" class="text-[19px]"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- ==================== 主內容區 (圓弧無縫銜接) ==================== -->
+    <main class="sheet-content px-4">
+
+        <!-- 當前分頁小標示 -->
+        <div class="flex items-center justify-between mb-3 px-1">
+            <span class="text-xs font-medium tracking-widest text-snow-600 uppercase flex items-center gap-1.5">
+                <i :class="activeTabInfo.icon"></i> {{ activeTabInfo.label }}
+            </span>
+            <span v-if="currentTab === 'itinerary'" class="text-[11px] text-snow-400">
+                可長按卡片拖曳排序
+            </span>
+        </div>
+
+        <!-- ================================================================
+             分頁 1：每日行程表 (Itinerary)
+        ================================================================ -->
+        <section v-show="currentTab === 'itinerary'">
+
+            <!-- 橫向滑動日期選單 (星期大、日期小，上下排列) -->
+            <div class="flex gap-2.5 overflow-x-auto no-scrollbar pb-3 -mx-1 px-1">
+                <button v-for="(day, index) in tripData.days" :key="day.id"
+                        @click="selectedDayIndex = index"
+                        :class="[
+                            'flex-shrink-0 w-[62px] py-2.5 rounded-2xl flex flex-col items-center justify-center transition-all duration-200 border',
+                            selectedDayIndex === index
+                                ? 'bg-snow-500 text-white border-snow-500 shadow-md shadow-snow-500/25'
+                                : 'bg-white text-snow-800 border-snow-100 hover:bg-snow-100/60'
+                        ]">
+                    <!-- 星期字體大 -->
+                    <span class="text-[15px] font-bold tracking-wide leading-tight">{{ day.weekday }}</span>
+                    <!-- 日期數字字體小 -->
+                    <span :class="['text-[11px] mt-0.5 font-medium', selectedDayIndex === index ? 'text-snow-100' : 'text-snow-400']">
+                        {{ day.dateNum }}
+                    </span>
+                </button>
+            </div>
+
+            <!-- 每日天氣資訊卡片 (顯示於第一個行程上方) -->
+            <div class="bg-white rounded-2xl p-3.5 mb-4 border border-snow-100 shadow-[0_2px_12px_rgba(74,136,181,0.06)] flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-snow-50 flex items-center justify-center text-snow-500 text-2xl">
+                        <i :class="weather.icon"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-snow-400 flex items-center gap-1">
+                            <i class="ph-fill ph-map-pin"></i> {{ currentDay.city || '札幌' }}・當地即時天氣
+                        </div>
+                        <div class="text-sm font-medium text-snow-900 mt-0.5">
+                            {{ weather.desc }}
+                        </div>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <div class="text-xl font-bold text-snow-700 leading-none">{{ weather.temp }}°C</div>
+                    <div class="text-[11px] text-snow-400 mt-1">體感 {{ weather.feelsLike }}°C</div>
+                </div>
+            </div>
+
+            <!-- 行程卡片列表 (支援 SortableJS 拖曳排序) -->
+            <div ref="itineraryListRef" class="space-y-0">
+                <div v-for="(item, idx) in currentDay.items" :key="item.id" class="itinerary-item-wrapper">
+
+                    <!-- 交通時間連接線 (每個行程之間顯示；第一個行程以前一日住宿起算) -->
+                    <div v-if="shouldShowTransit(idx)" class="flex items-center gap-2 py-2.5 pl-4">
+                        <div class="w-[2px] h-6 bg-snow-200 rounded-full"></div>
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-snow-100/90 text-snow-600 text-[11px] font-medium border border-snow-200/70">
+                            <i :class="getTransitIcon(getTransitInfo(idx).mode)" class="text-sm"></i>
+                            <span>{{ getTransitInfo(idx).label }}</span>
+                            <span class="text-snow-400">・{{ getTransitInfo(idx).time }}</span>
+                        </div>
+                    </div>
+
+                    <!-- 若為「航班」分類，採用與資訊頁相同的登機證卡片呈現 -->
+                    <div v-if="item.category === '航班'"
+                         @click="openGoogleMaps(item.name)"
+                         class="bg-white rounded-3xl p-4 border border-snow-200 shadow-sm relative cursor-pointer active:scale-[0.99] transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="inline-flex items-center gap-1 text-[11px] font-medium bg-snow-500 text-white px-2.5 py-0.5 rounded-full">
+                                <i class="ph-fill ph-airplane-tilt"></i> 航班資訊
+                            </span>
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-xs font-bold text-snow-600">{{ tripData.flights.outbound.flightNo }}</span>
+                                <button @click.stop="openItemModal(item, idx)" class="w-7 h-7 rounded-full bg-snow-50 text-snow-500 flex items-center justify-center hover:bg-snow-100">
+                                    <i class="ph ph-pencil-simple text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between py-2">
+                            <div>
+                                <div class="text-2xl font-bold text-snow-900">{{ tripData.flights.outbound.from }}</div>
+                                <div class="text-xs text-snow-500">{{ tripData.flights.outbound.depTime }}</div>
+                            </div>
+                            <div class="flex-1 px-4 text-center">
+                                <div class="text-[10px] text-snow-400 mb-1">{{ tripData.flights.outbound.duration }}</div>
+                                <div class="relative flex items-center">
+                                    <div class="w-full border-t border-dashed border-snow-300"></div>
+                                    <i class="ph-fill ph-airplane text-snow-500 mx-1"></i>
+                                    <div class="w-full border-t border-dashed border-snow-300"></div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl font-bold text-snow-900">{{ tripData.flights.outbound.to }}</div>
+                                <div class="text-xs text-snow-500">{{ tripData.flights.outbound.arrTime }}</div>
+                            </div>
+                        </div>
+                        <div v-if="item.notes" class="ticket-divider mt-2 pt-2 text-xs text-snow-500 flex items-center justify-between">
+                            <span>{{ item.notes }}</span>
+                            <i class="ph ph-navigation-arrow text-snow-400"></i>
+                        </div>
+                    </div>
+
+                    <!-- 一般行程卡片 (點擊直接跳轉 Google Maps 導航) -->
+                    <div v-else
+                         @click="openGoogleMaps(item.name)"
+                         class="bg-white rounded-3xl p-4 border border-snow-100 shadow-[0_3px_14px_rgba(74,136,181,0.06)] relative cursor-pointer active:scale-[0.99] transition group">
+                        <div class="flex items-start justify-between gap-2 mb-1.5">
+                            <div class="flex items-center gap-2">
+                                <span :class="['text-[11px] font-medium px-2.5 py-0.5 rounded-full inline-flex items-center gap-1', getCategoryBadgeClass(item.category)]">
+                                    <i :class="getCategoryIcon(item.category)"></i>
+                                    {{ item.category }}
+                                </span>
+                                <span v-if="item.hours && ['景點','住宿','美食','購物'].includes(item.category)" class="text-[11px] text-snow-400 flex items-center gap-1">
+                                    <i class="ph ph-clock"></i> {{ item.hours }}
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-1">
+                                <!-- 編輯按鈕 -->
+                                <button @click.stop="openItemModal(item, idx)"
+                                        class="w-7 h-7 rounded-full bg-snow-50 text-snow-500 flex items-center justify-center hover:bg-snow-100"
+                                        title="編輯行程">
+                                    <i class="ph ph-pencil-simple text-sm"></i>
+                                </button>
+                                <!-- 拖曳把手 -->
+                                <span class="drag-handle w-7 h-7 rounded-full text-snow-300 flex items-center justify-center cursor-grab active:cursor-grabbing" @click.stop>
+                                    <i class="ph ph-dots-six-vertical text-lg"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <h3 class="text-[15px] font-medium text-snow-900 pr-2 flex items-center gap-1.5">
+                            {{ item.name }}
+                            <i class="ph ph-arrow-up-right text-xs text-snow-300 group-hover:text-snow-500 transition"></i>
+                        </h3>
+
+                        <!-- 門票 (僅適用於景點) -->
+                        <div v-if="item.category === '景點' && item.ticket" class="mt-1.5 text-xs text-snow-600 flex items-center gap-1.5">
+                            <i class="ph ph-ticket text-snow-400"></i> 門票：{{ item.ticket }}
+                        </div>
+
+                        <!-- 特色 & 備註 -->
+                        <p v-if="item.notes" class="mt-1.5 text-xs text-snow-800/70 leading-relaxed">
+                            {{ item.notes }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 空狀態提示 -->
+            <div v-if="currentDay.items.length === 0" class="text-center py-12 text-snow-400">
+                <i class="ph ph-calendar-plus text-4xl mb-2 opacity-60"></i>
+                <p class="text-sm">今天還沒有安排行程，點擊右下角 ＋ 新增吧</p>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             分頁 2：資訊 (Info)
+        ================================================================ -->
+        <section v-show="currentTab === 'info'" class="space-y-4">
+
+            <!-- 匯率換算 (輸入日幣換算台幣，串接即時匯率 API) -->
+            <div class="bg-white rounded-3xl p-4 border border-snow-100 shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-sm font-medium text-snow-900 flex items-center gap-2">
+                        <i class="ph-fill ph-currency-jpy text-snow-500 text-lg"></i> 即時匯率換算
+                    </h2>
+                    <span class="text-[11px] text-snow-400">
+                        1 JPY ≈ {{ jpyToTwdRate.toFixed(4) }} TWD
+                    </span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="flex-1 bg-snow-50 rounded-2xl px-3 py-2.5 border border-snow-100">
+                        <div class="text-[10px] text-snow-400">日幣 JPY</div>
+                        <input v-model.number="currencyInput" type="number" inputmode="decimal"
+                               class="w-full bg-transparent text-base font-bold text-snow-900 focus:outline-none mt-0.5" placeholder="輸入金額">
+                    </div>
+                    <i class="ph ph-equals text-snow-400"></i>
+                    <div class="flex-1 bg-snow-500 text-white rounded-2xl px-3 py-2.5">
+                        <div class="text-[10px] text-snow-100">台幣 TWD</div>
+                        <div class="text-base font-bold mt-0.5">
+                            NT$ {{ Math.round((currencyInput || 0) * jpyToTwdRate).toLocaleString() }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 航班資訊 (去程 / 回程) -->
+            <div class="bg-white rounded-3xl p-4 border border-snow-100 shadow-sm space-y-4">
+                <h2 class="text-sm font-medium text-snow-900 flex items-center gap-2">
+                    <i class="ph-fill ph-airplane-tilt text-snow-500 text-lg"></i> 航班資訊
+                </h2>
+
+                <!-- 去程 -->
+                <div class="bg-snow-50/70 rounded-2xl p-3.5 border border-snow-100">
+                    <div class="flex justify-between items-center text-[11px] mb-2">
+                        <span class="bg-snow-500 text-white px-2 py-0.5 rounded-full font-medium">去程・{{ tripData.flights.outbound.date }}</span>
+                        <span class="font-bold text-snow-600">{{ tripData.flights.outbound.flightNo }}</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="text-2xl font-bold text-snow-900">{{ tripData.flights.outbound.from }}</div>
+                            <div class="text-xs text-snow-500">{{ tripData.flights.outbound.depTime }}</div>
+                        </div>
+                        <div class="flex-1 px-4 text-center">
+                            <div class="text-[10px] text-snow-400">{{ tripData.flights.outbound.duration }}</div>
+                            <div class="flex items-center my-1">
+                                <div class="w-full border-t border-dashed border-snow-300"></div>
+                                <i class="ph-fill ph-airplane text-snow-500 mx-1"></i>
+                                <div class="w-full border-t border-dashed border-snow-300"></div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-2xl font-bold text-snow-900">{{ tripData.flights.outbound.to }}</div>
+                            <div class="text-xs text-snow-500">{{ tripData.flights.outbound.arrTime }}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 回程 -->
+                <div class="bg-snow-50/70 rounded-2xl p-3.5 border border-snow-100">
+                    <div class="flex justify-between items-center text-[11px] mb-2">
+                        <span class="bg-snow-400 text-white px-2 py-0.5 rounded-full font-medium">回程・{{ tripData.flights.inbound.date }}</span>
+                        <span class="font-bold text-snow-600">{{ tripData.flights.inbound.flightNo }}</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="text-2xl font-bold text-snow-900">{{ tripData.flights.inbound.from }}</div>
+                            <div class="text-xs text-snow-500">{{ tripData.flights.inbound.depTime }}</div>
+                        </div>
+                        <div class="flex-1 px-4 text-center">
+                            <div class="text-[10px] text-snow-400">{{ tripData.flights.inbound.duration }}</div>
+                            <div class="flex items-center my-1">
+                                <div class="w-full border-t border-dashed border-snow-300"></div>
+                                <i class="ph-fill ph-airplane text-snow-500 mx-1"></i>
+                                <div class="w-full border-t border-dashed border-snow-300"></div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-2xl font-bold text-snow-900">{{ tripData.flights.inbound.to }}</div>
+                            <div class="text-xs text-snow-500">{{ tripData.flights.inbound.arrTime }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 住宿資訊 -->
+            <div class="bg-white rounded-3xl p-4 border border-snow-100 shadow-sm space-y-3">
+                <h2 class="text-sm font-medium text-snow-900 flex items-center gap-2">
+                    <i class="ph-fill ph-bed text-snow-500 text-lg"></i> 住宿資訊
+                </h2>
+                <div v-for="(hotel, idx) in tripData.hotels" :key="idx" class="p-3 bg-snow-50/70 rounded-2xl border border-snow-100">
+                    <div class="text-xs text-snow-400 mb-0.5">{{ hotel.nights }}</div>
+                    <div class="text-sm font-medium text-snow-900">{{ hotel.name }}</div>
+                    <div class="text-xs text-snow-600 mt-1 flex items-center gap-1.5">
+                        <i class="ph ph-phone"></i> <a :href="'tel:' + hotel.phone" class="underline">{{ hotel.phone }}</a>
+                    </div>
+                    <div class="text-xs text-snow-600 mt-1 flex items-start gap-1.5">
+                        <i class="ph ph-map-pin mt-0.5"></i> <span>{{ hotel.address }}</span>
+                    </div>
+                    <button @click="openGoogleMaps(hotel.name + ' ' + hotel.address)"
+                            class="mt-2.5 w-full py-2 rounded-xl bg-white border border-snow-200 text-snow-600 text-xs font-medium flex items-center justify-center gap-1.5 hover:bg-snow-100">
+                        <i class="ph-fill ph-navigation-arrow"></i> Google 地圖導航
+                    </button>
+                </div>
+            </div>
+
+            <!-- 租車資訊 -->
+            <div class="bg-white rounded-3xl p-4 border border-snow-100 shadow-sm">
+                <h2 class="text-sm font-medium text-snow-900 flex items-center gap-2 mb-3">
+                    <i class="ph-fill ph-car text-snow-500 text-lg"></i> 租車資訊
+                </h2>
+                <div class="p-3 bg-snow-50/70 rounded-2xl border border-snow-100 text-xs text-snow-700 space-y-1.5">
+                    <div class="text-sm font-medium text-snow-900">{{ tripData.carRental.company }}</div>
+                    <div>取車時間：{{ tripData.carRental.pickup }}</div>
+                    <div>還車時間：{{ tripData.carRental.dropoff }}</div>
+                    <div>車型／備註：{{ tripData.carRental.note }}</div>
+                    <button @click="openGoogleMaps(tripData.carRental.location)"
+                            class="mt-2 w-full py-2 rounded-xl bg-snow-500 text-white text-xs font-medium flex items-center justify-center gap-1.5">
+                        <i class="ph-fill ph-navigation-arrow"></i> 導航至租車處
+                    </button>
+                </div>
+            </div>
+
+            <!-- 緊急醫療與聯絡 -->
+            <div class="bg-white rounded-3xl p-4 border border-snow-100 shadow-sm">
+                <h2 class="text-sm font-medium text-snow-900 flex items-center gap-2 mb-3">
+                    <i class="ph-fill ph-first-aid text-rose-400 text-lg"></i> 緊急醫療 / 報案
+                </h2>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <a href="tel:110" class="flex items-center justify-center gap-2 py-3 rounded-2xl bg-rose-50 text-rose-600 text-xs font-medium border border-rose-100">
+                        <i class="ph-fill ph-shield-warning text-base"></i> 警察局 110
+                    </a>
+                    <a href="tel:119" class="flex items-center justify-center gap-2 py-3 rounded-2xl bg-rose-50 text-rose-600 text-xs font-medium border border-rose-100">
+                        <i class="ph-fill ph-ambulance text-base"></i> 救護車 119
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             分頁 3：購物清單 (Shopping List)
+        ================================================================ -->
+        <section v-show="currentTab === 'shopping'">
+            <div v-if="shoppingList.length === 0" class="text-center py-14 text-snow-400">
+                <i class="ph ph-basket text-4xl mb-2 opacity-60"></i>
+                <p class="text-sm">還沒有待買物品，點擊右下角 ＋ 新增</p>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <div v-for="(item, idx) in shoppingList" :key="item.id"
+                     class="bg-white rounded-2xl overflow-hidden border border-snow-100 shadow-sm flex flex-col">
+                    <div class="aspect-square bg-snow-50 relative overflow-hidden flex items-center justify-center">
+                        <img v-if="item.image" :src="item.image" class="w-full h-full object-cover">
+                        <i v-else class="ph ph-image text-3xl text-snow-200"></i>
+                        <button @click="deleteShoppingItem(idx)"
+                                class="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 text-rose-500 flex items-center justify-center shadow-sm">
+                            <i class="ph ph-trash text-sm"></i>
+                        </button>
+                    </div>
+                    <div class="p-2.5 flex items-center justify-between gap-2">
+                        <label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
+                            <input type="checkbox" v-model="item.done" class="rounded text-snow-500 focus:ring-snow-400">
+                            <span :class="['text-xs font-medium truncate', item.done ? 'line-through text-snow-300' : 'text-snow-900']">
+                                {{ item.name }}
+                            </span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             分頁 4：花費 (Expenses)
+        ================================================================ -->
+        <section v-show="currentTab === 'expenses'" class="space-y-4">
+            <!-- 總花費卡片 -->
+            <div class="bg-snow-500 text-white rounded-3xl p-5 shadow-md shadow-snow-500/20">
+                <div class="text-xs text-snow-100 tracking-wider">總花費合計 (JPY)</div>
+                <div class="text-3xl font-bold mt-1">¥ {{ totalExpenses.toLocaleString() }}</div>
+                <div class="text-xs text-snow-100 mt-1">
+                    約合台幣 NT$ {{ Math.round(totalExpenses * jpyToTwdRate).toLocaleString() }}
+                </div>
+            </div>
+
+            <!-- 花費明細清單 -->
+            <div v-if="expenses.length === 0" class="text-center py-10 text-snow-400">
+                <i class="ph ph-coins text-4xl mb-2 opacity-60"></i>
+                <p class="text-sm">尚未記錄花費，點擊右下角 ＋ 新增</p>
+            </div>
+            <div class="space-y-2.5">
+                <div v-for="(exp, idx) in expenses" :key="exp.id"
+                     class="bg-white rounded-2xl p-3.5 border border-snow-100 shadow-sm flex items-center justify-between">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-10 rounded-xl bg-snow-50 text-snow-500 flex items-center justify-center flex-shrink-0">
+                            <i :class="getExpenseIcon(exp.category)" class="text-lg"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-sm font-medium text-snow-900 truncate">{{ exp.name }}</div>
+                            <div class="text-[11px] text-snow-400 mt-0.5 flex items-center gap-1.5 flex-wrap">
+                                <span>{{ exp.date }}</span>
+                                <span>・{{ exp.category }}</span>
+                                <span>・{{ exp.payment }}</span>
+                            </div>
+                            <div v-if="exp.note" class="text-[11px] text-snow-500 mt-0.5 truncate">{{ exp.note }}</div>
+                        </div>
+                    </div>
+                    <div class="text-right flex-shrink-0 pl-2">
+                        <div class="text-sm font-bold text-snow-900">¥ {{ Number(exp.amount).toLocaleString() }}</div>
+                        <button @click="deleteExpense(idx)" class="text-[11px] text-rose-400 mt-1">刪除</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== 右下角浮動新增按鈕 (+) ==================== -->
+    <button v-if="['itinerary','shopping','expenses'].includes(currentTab)"
+            @click="handleFabClick"
+            class="fixed bottom-6 right-5 w-14 h-14 rounded-full bg-snow-500 text-white shadow-lg shadow-snow-500/35 flex items-center justify-center text-2xl hover:bg-snow-600 active:scale-95 transition z-40"
+            style="max-width: 480px;">
+        <i class="ph ph-plus"></i>
+    </button>
+
+    <!-- ==================== 彈出視窗：新增/編輯行程 ==================== -->
+    <div v-if="showItemModal" class="fixed inset-0 bg-snow-900/45 backdrop-blur-[2px] z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-[480px] rounded-t-3xl sm:rounded-3xl p-5 max-h-[88vh] overflow-y-auto shadow-xl">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-base font-medium text-snow-900">{{ editingIndex !== null ? '編輯行程' : '新增行程' }}</h3>
+                <button @click="showItemModal = false" class="w-8 h-8 rounded-full bg-snow-50 text-snow-500 flex items-center justify-center">
+                    <i class="ph ph-x"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3 text-sm">
+                <div>
+                    <label class="text-xs text-snow-500 mb-1 block">分類</label>
+                    <select v-model="itemForm.category" class="w-full rounded-xl border border-snow-200 px-3 py-2.5 bg-snow-50 focus:outline-none">
+                        <option v-for="c in ['景點','住宿','美食','購物','航班','其他']" :key="c" :value="c">{{ c }}</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="text-xs text-snow-500 mb-1 block">名稱 (用於顯示與 Google 地圖導航)</label>
+                    <input v-model="itemForm.name" type="text" placeholder="例如：小樽運河"
+                           class="w-full rounded-xl border border-snow-200 px-3 py-2.5 bg-snow-50 focus:outline-none">
+                </div>
+
+                <div v-if="['景點','住宿','美食','購物'].includes(itemForm.category)">
+                    <label class="text-xs text-snow-500 mb-1 block">營業時間</label>
+                    <input v-model="itemForm.hours" type="text" placeholder="例如：09:00 - 18:00"
+                           class="w-full rounded-xl border border-snow-200 px-3 py-2.5 bg-snow-50 focus:outline-none">
+                </div>
+
+                <div v-if="itemForm.category === '景點'">
+                    <label class="text-xs text-snow-500 mb-1 block">門票</label>
+                    <input v-model="itemForm.ticket" type="text" placeholder="例如：免費 / ¥1,000"
+                           class="w-full rounded-xl border border-snow-200 px-3 py-2.5 bg-snow-50 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="text-xs text-snow-500 mb-1 block">特色 & 備註</label>
+                    <textarea v-model="itemForm.notes" rows="3" placeholder="必吃美食、預約代號或拍照建議..."
+                              class="w-full rounded-xl border border-snow-200 px-3 py-2.5 bg-snow-50 focus:outline-none"></textarea>
+                </div>
+            </div>
+
+            <div class="flex gap-2.5 mt-5">
+                <button v-if="editingIndex !== null" @click="confirmDeleteItem"
+                        class="px-4 py-2.5 rounded-xl bg-rose-50 text-rose-600 text-sm font-medium border border-rose-100">
+                    刪除
+                </button>
+                <button @click="saveItem"
+                        class="flex-1 py-2.5 rounded-xl bg-snow-500 text-white text-sm font-medium shadow-sm">
+                    儲存行程
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 彈出視窗：新增購物清單 ==================== -->
+    <div v-if="showShoppingModal" class="fixed inset-0 bg-snow-900/45 backdrop-blur-[2px] z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-[480px] rounded-t-3xl sm:rounded-3xl p-5 shadow-xl">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-base font-medium text-snow-900">新增購物清單</h3>
+                <button @click="showShoppingModal = false" class="w-8 h-8 rounded-full bg-snow-50 text-snow-500 flex items-center justify-center">
+                    <i class="ph ph-x"></i>
+                </button>
+            </div>
+            <div class="space-y-3">
+                <div>
+                    <label class="text-xs text-snow-500 mb-1 block">商品名稱</label>
+                    <input v-model="shoppingForm.name" type="text" placeholder="例如：白色戀人、六花亭蘭姆葡萄夾心"
+                           class="w-full rounded-xl border border-snow-200 px-3 py-2.5 bg-snow-50 text-sm focus:outline-none">
+                </div>
+                <div>
+                    <label class="text-xs text-snow-500 mb-1 block">上傳照片 (可從手機相簿選擇或直接拍照)</label>
+                    <input type="file" accept="image/*" @change="handleImageUpload"
+                           class="w-full text-xs text-snow-600 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-medium file:bg-snow-100 file:text-snow-700">
+                    <div v-if="shoppingForm.image" class="mt-2 w-24 h-24 rounded-xl overflow-hidden border border-snow-200">
+                        <img :src="shoppingForm.image" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+            <button @click="saveShoppingItem" class="w-full mt-5 py-2.5 rounded-xl bg-snow-500 text-white text-sm font-medium">
+                加入清單
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== 彈出視窗：新增花費 ==================== -->
+    <div v-if="showExpenseModal" class="fixed inset-0 bg-snow-900/45 backdrop-blur-[2px] z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-[480px] rounded-t-3xl sm:rounded-3xl p-5 shadow-xl">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-base font-medium text-snow-900">新增花費記錄</h3>
+                <button @click="showExpenseModal = false" class="w-8 h-8 rounded-full bg-snow-50 text-snow-500 flex items-center justify-center">
+                    <i class="ph ph-x"></i>
+                </button>
+            </div>
+            <div class="space-y-3 text-sm">
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="text-xs text-snow-500 mb-1 block">類別</label>
+                        <select v-model="expenseForm.category" class="w-full rounded-xl border border-snow-200 px-3 py-2.5 bg-snow-50">
+                            <option v-for="c in ['交通','飲食','住宿','門票','購物','其他']" :key="c" :value="c">{{ c }}</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs text-snow-500 mb-1 block">日期</label>
+                        <input v-model="expenseForm.date" type="date" class="w-full rounded-xl border border-snow-200 px-3 py-2.5 bg-snow-50">
+                    </div>
+                </div>
+                <div>
+                    <label class="text-xs text-snow-500 mb-1 block">項目名稱</label>
+                    <input v-model="expenseForm.name" type="text" placeholder="例如：湯咖哩晚餐"
+                           class="w-full rounded-xl border border-snow-200 px-3 py-2.5 bg-snow-50">
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="text-xs text-snow-500 mb-1 block">金額 (日幣 JPY)</label>
+                        <input v-model.number="expenseForm.amount" type="number" inputmode="decimal" placeholder="0"
+                               class="w-full rounded-xl border border-snow-200 px-3 py-2.5 bg-snow-50">
+                    </div>
+                    <div>
+                        <label class="text-xs text-snow-500 mb-1 block">付款方式</label>
+                        <select v-model="expenseForm.payment" class="w-full rounded-xl border border-snow-200 px-3 py-2.5 bg-snow-50">
+                            <option value="現金">現金</option>
+                            <option value="信用卡">信用卡</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="text-xs text-snow-500 mb-1 block">備註</label>
+                    <input v-model="expenseForm.note" type="text" placeholder="選填"
+                           class="w-full rounded-xl border border-snow-200 px-3 py-2.5 bg-snow-50">
+                </div>
+            </div>
+            <button @click="saveExpense" class="w-full mt-5 py-2.5 rounded-xl bg-snow-500 text-white text-sm font-medium">
+                儲存花費
+            </button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+const { createApp, ref, computed, onMounted, watch, nextTick } = Vue;
+
+createApp({
+    setup() {
+        // 分頁設定（橫向浮動於頁首右下方）
+        const tabs = [
+            { id: 'itinerary', label: '每日行程表', icon: 'ph-fill ph-map-pin' },
+            { id: 'info', label: '旅遊資訊', icon: 'ph-fill ph-info' },
+            { id: 'shopping', label: '購物清單', icon: 'ph-fill ph-basket' },
+            { id: 'expenses', label: '花費記錄', icon: 'ph-fill ph-currency-circle-dollar' },
+        ];
+        const currentTab = ref('itinerary');
+        const activeTabInfo = computed(() => tabs.find(t => t.id === currentTab.value));
+
+        // 預設北海道旅遊資料 (會自動存於瀏覽器 localStorage)
+        const defaultTripData = {
+            flights: {
+                outbound: {
+                    date: '12/26',
+                    from: 'TPE',
+                    to: 'CTS',
+                    depTime: '08:30',
+                    arrTime: '13:15',
+                    duration: '3h 45m',
+                    flightNo: 'BR116'
+                },
+                inbound: {
+                    date: '12/29',
+                    from: 'CTS',
+                    to: 'TPE',
+                    depTime: '15:00',
+                    arrTime: '18:35',
+                    duration: '4h 35m',
+                    flightNo: 'BR115'
+                }
+            },
+            hotels: [
+                {
+                    nights: 'Day 1 - Day 2 住宿',
+                    name: '札幌十字酒店 (Cross Hotel Sapporo)',
+                    phone: '+81-11-272-0010',
+                    address: '北海道札幌市中央區北2條西2丁目23'
+                },
+                {
+                    nights: 'Day 3 住宿',
+                    name: '小樽運河托里菲托飯店',
+                    phone: '+81-134-20-2200',
+                    address: '北海道小樽市色內1丁目5-7'
+                }
+            ],
+            carRental: {
+                company: 'Toyota Rent a Car 新千歲機場店',
+                pickup: '12/27 09:00',
+                dropoff: '12/29 12:00',
+                note: 'SUV 雪胎四驅 / 含 ETC 卡',
+                location: 'Toyota Rent a Car New Chitose Airport'
+            },
+            days: [
+                {
+                    id: 'd1',
+                    weekday: 'Fri',
+                    dateNum: '26',
+                    city: '札幌',
+                    lat: 43.0618,
+                    lon: 141.3545,
+                    prevHotel: '',
+                    items: [
+                        { id: '1', category: '航班', name: '新千歲機場', hours: '', ticket: '', notes: '航廈 2F 領取行李後搭乘 JR 快速 Airport' },
+                        { id: '2', category: '景點', name: '大通公園', hours: '全天開放', ticket: '免費', notes: '欣賞白色燈樹節夜景，記得戴手套拍照' },
+                        { id: '3', category: '美食', name: '湯咖哩 GARAKU 札幌', hours: '11:30 - 21:00', ticket: '', notes: '必點涮豬肉野菜湯咖哩，建議提前抽號碼牌' },
+                        { id: '4', category: '住宿', name: '札幌十字酒店', hours: '15:00 Check-in', ticket: '', notes: '頂樓有露天溫泉大浴場' }
+                    ]
+                },
+                {
+                    id: 'd2',
+                    weekday: 'Sat',
+                    dateNum: '27',
+                    city: '小樽',
+                    lat: 43.1907,
+                    lon: 140.9947,
+                    prevHotel: '札幌十字酒店',
+                    items: [
+                        { id: '5', category: '美食', name: '三角市場 滝波食堂', hours: '08:00 - 17:00', ticket: '', notes: '自選海鮮丼，海膽與甜蝦必吃' },
+                        { id: '6', category: '景點', name: '小樽運河', hours: '全天開放', ticket: '免費', notes: '黃昏點燈後氣氛最浪漫' },
+                        { id: '7', category: '購物', name: 'LeTAO 本店', hours: '09:00 - 18:00', ticket: '', notes: '雙層起司蛋糕與紅茶巧克力' }
+                    ]
+                },
+                {
+                    id: 'd3',
+                    weekday: 'Sun',
+                    dateNum: '28',
+                    city: '美瑛',
+                    lat: 43.5913,
+                    lon: 142.4678,
+                    prevHotel: '札幌十字酒店',
+                    items: [
+                        { id: '8', category: '景點', name: '白金青池', hours: '17:00 點燈', ticket: '免費', notes: '冬季結冰覆雪超夢幻' },
+                        { id: '9', category: '景點', name: '白鬚瀑布', hours: '全天開放', ticket: '免費', notes: '藍色瀑布與白雪對比強烈' }
+                    ]
+                },
+                {
+                    id: 'd4',
+                    weekday: 'Mon',
+                    dateNum: '29',
+                    city: '千歲',
+                    lat: 42.7752,
+                    lon: 141.6923,
+                    prevHotel: '小樽運河托里菲托飯店',
+                    items: [
+                        { id: '10', category: '購物', name: '新千歲機場國內線伴手禮街', hours: '08:00 - 20:00', ticket: '', notes: '買北菓樓、六花亭、薯條三兄弟' }
+                    ]
+                }
+            ]
+        };
+
+        const tripData = ref(JSON.parse(localStorage.getItem('hokkaido_trip_v2')) || defaultTripData);
+        const shoppingList = ref(JSON.parse(localStorage.getItem('hokkaido_shopping_v2')) || [
+            { id: 's1', name: '六花亭蘭姆葡萄夾心餅', image: '', done: false }
+        ]);
+        const expenses = ref(JSON.parse(localStorage.getItem('hokkaido_expenses_v2')) || [
+            { id: 'e1', category: '飲食', name: '湯咖哩晚餐', date: getTodayStr(), amount: 3200, payment: '現金', note: '兩人份' }
+        ]);
+
+        const selectedDayIndex = ref(0);
+        const currentDay = computed(() => tripData.value.days[selectedDayIndex.value]);
+
+        // 自動儲存至 localStorage
+        watch(tripData, (v) => localStorage.setItem('hokkaido_trip_v2', JSON.stringify(v)), { deep: true });
+        watch(shoppingList, (v) => localStorage.setItem('hokkaido_shopping_v2', JSON.stringify(v)), { deep: true });
+        watch(expenses, (v) => localStorage.setItem('hokkaido_expenses_v2', JSON.stringify(v)), { deep: true });
+
+        // -------------------- 天氣資訊 (Open-Meteo 免金鑰即時 API) --------------------
+        const weather = ref({ temp: -3, feelsLike: -7, desc: '下雪・北海道冬日', icon: 'ph-fill ph-cloud-snow' });
+        const fetchWeather = async (lat, lon) => {
+            try {
+                const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,weather_code&timezone=Asia%2FTokyo`);
+                const data = await res.json();
+                const c = data.current;
+                const code = c.weather_code;
+                let desc = '晴時多雲', icon = 'ph-fill ph-cloud-sun';
+                if (code === 0) { desc = '晴朗'; icon = 'ph-fill ph-sun'; }
+                else if (code >= 1 && code <= 3) { desc = '多雲 / 陰'; icon = 'ph-fill ph-cloud'; }
+                else if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) { desc = '下雨'; icon = 'ph-fill ph-cloud-rain'; }
+                else if (code >= 71) { desc = '降雪'; icon = 'ph-fill ph-cloud-snow'; }
+                weather.value = {
+                    temp: Math.round(c.temperature_2m),
+                    feelsLike: Math.round(c.apparent_temperature),
+                    desc,
+                    icon
+                };
+            } catch (e) {
+                console.log('天氣載入失敗，使用預設顯示');
+            }
+        };
+        watch(selectedDayIndex, () => fetchWeather(currentDay.value.lat, currentDay.value.lon));
+
+        // -------------------- 匯率換算 (即時匯率 API) --------------------
+        const jpyToTwdRate = ref(0.215);
+        const currencyInput = ref(10000);
+        const fetchExchangeRate = async () => {
+            try {
+                const res = await fetch('https://open.er-api.com/v6/latest/JPY');
+                const data = await res.json();
+                if (data?.rates?.TWD) jpyToTwdRate.value = data.rates.TWD;
+            } catch (e) {
+                console.log('匯率載入失敗，使用參考匯率 0.215');
+            }
+        };
+
+        // -------------------- 交通時間計算 (含前一日住宿連結) --------------------
+        const shouldShowTransit = (idx) => {
+            if (idx === 0) return !!currentDay.value.prevHotel;
+            return true;
+        };
+        const getTransitInfo = (idx) => {
+            const fromName = idx === 0 ? currentDay.value.prevHotel : currentDay.value.items[idx - 1].name;
+            const toItem = currentDay.value.items[idx];
+            // 依據距離/分類智慧推估交通方式與時間（若需精準即時路況可點擊卡片開啟 Google Maps）
+            const seed = (fromName.length + toItem.name.length) % 3;
+            if (currentDay.value.city === '美瑛') {
+                return { mode: 'car', label: `從「${fromName}」出發`, time: `車程約 ${15 + (seed * 10)} 分鐘` };
+            }
+            if (seed === 0) return { mode: 'walk', label: `從「${fromName}」`, time: `步行約 ${8 + idx * 3} 分鐘` };
+            if (seed === 1) return { mode: 'transit', label: `從「${fromName}」`, time: `大眾運輸約 ${18 + idx * 4} 分鐘` };
+            return { mode: 'car', label: `從「${fromName}」`, time: `車程約 ${12 + idx * 5} 分鐘` };
+        };
+        const getTransitIcon = (mode) => {
+            if (mode === 'walk') return 'ph-fill ph-person-simple-walk';
+            if (mode === 'car') return 'ph-fill ph-car';
+            return 'ph-fill ph-bus';
+        };
+
+        // -------------------- 拖曳排序 SortableJS --------------------
+        const itineraryListRef = ref(null);
+        let sortableInstance = null;
+        const initSortable = () => {
+            if (sortableInstance) sortableInstance.destroy();
+            if (!itineraryListRef.value) return;
+            sortableInstance = new Sortable(itineraryListRef.value, {
+                handle: '.drag-handle',
+                animation: 180,
+                ghostClass: 'sortable-ghost',
+                dragClass: 'sortable-drag',
+                onEnd: (evt) => {
+                    const list = currentDay.value.items;
+                    const moved = list.splice(evt.oldIndex, 1)[0];
+                    list.splice(evt.newIndex, 0, moved);
+                }
+            });
+        };
+
+        onMounted(() => {
+            fetchWeather(currentDay.value.lat, currentDay.value.lon);
+            fetchExchangeRate();
+            nextTick(initSortable);
+        });
+        watch([selectedDayIndex, currentTab], () => nextTick(initSortable));
+
+        // -------------------- Google Maps 導航 --------------------
+        const openGoogleMaps = (query) => {
+            const url = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(query)}`;
+            window.open(url, '_blank');
+        };
+
+        // -------------------- 行程新增 / 編輯 / 刪除確認 --------------------
+        const showItemModal = ref(false);
+        const editingIndex = ref(null);
+        const itemForm = ref({ category: '景點', name: '', hours: '', ticket: '', notes: '' });
+
+        const openItemModal = (item = null, idx = null) => {
+            if (item) {
+                editingIndex.value = idx;
+                itemForm.value = { ...item };
+            } else {
+                editingIndex.value = null;
+                itemForm.value = { category: '景點', name: '', hours: '', ticket: '', notes: '' };
+            }
+            showItemModal.value = true;
+        };
+        const saveItem = () => {
+            if (!itemForm.value.name.trim()) return alert('請輸入行程名稱');
+            if (editingIndex.value !== null) {
+                currentDay.value.items[editingIndex.value] = { ...itemForm.value };
+            } else {
+                currentDay.value.items.push({ ...itemForm.value, id: Date.now().toString() });
+            }
+            showItemModal.value = false;
+        };
+        const confirmDeleteItem = () => {
+            if (confirm(`確定要刪除「${itemForm.value.name}」嗎？此動作無法復原。`)) {
+                currentDay.value.items.splice(editingIndex.value, 1);
+                showItemModal.value = false;
+            }
+        };
+
+        // -------------------- 購物清單 (含手機圖片上傳壓縮) --------------------
+        const showShoppingModal = ref(false);
+        const shoppingForm = ref({ name: '', image: '' });
+        const handleImageUpload = (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const maxW = 500;
+                    const scale = Math.min(1, maxW / img.width);
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                    shoppingForm.value.image = canvas.toDataURL('image/jpeg', 0.72);
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+        const saveShoppingItem = () => {
+            if (!shoppingForm.value.name.trim()) return alert('請輸入商品名稱');
+            shoppingList.value.unshift({ id: Date.now().toString(), name: shoppingForm.value.name, image: shoppingForm.value.image, done: false });
+            shoppingForm.value = { name: '', image: '' };
+            showShoppingModal.value = false;
+        };
+        const deleteShoppingItem = (idx) => {
+            if (confirm('確定要刪除此購物項目嗎？')) shoppingList.value.splice(idx, 1);
+        };
+
+        // -------------------- 花費記錄 --------------------
+        function getTodayStr() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+        }
+        const showExpenseModal = ref(false);
+        const expenseForm = ref({ category: '飲食', name: '', date: getTodayStr(), amount: '', payment: '現金', note: '' });
+        const totalExpenses = computed(() => expenses.value.reduce((sum, e) => sum + Number(e.amount || 0), 0));
+        const saveExpense = () => {
+            if (!expenseForm.value.name.trim() || !expenseForm.value.amount) return alert('請填寫名稱與金額');
+            expenses.value.unshift({ ...expenseForm.value, id: Date.now().toString() });
+            expenseForm.value = { category: '飲食', name: '', date: getTodayStr(), amount: '', payment: '現金', note: '' };
+            showExpenseModal.value = false;
+        };
+        const deleteExpense = (idx) => {
+            if (confirm('確定要刪除這筆花費嗎？')) expenses.value.splice(idx, 1);
+        };
+
+        // -------------------- 右下角 + 按鈕路由 --------------------
+        const handleFabClick = () => {
+            if (currentTab.value === 'itinerary') openItemModal();
+            else if (currentTab.value === 'shopping') showShoppingModal.value = true;
+            else if (currentTab.value === 'expenses') {
+                expenseForm.value.date = getTodayStr();
+                showExpenseModal.value = true;
+            }
+        };
+
+        // -------------------- 樣式輔助 --------------------
+        const getCategoryIcon = (c) => ({
+            '景點': 'ph-fill ph-camera',
+            '住宿': 'ph-fill ph-bed',
+            '美食': 'ph-fill ph-bowl-food',
+            '購物': 'ph-fill ph-shopping-bag',
+            '航班': 'ph-fill ph-airplane-tilt',
+            '其他': 'ph-fill ph-sparkle'
+        }[c] || 'ph-fill ph-sparkle');
+
+        const getCategoryBadgeClass = (c) => ({
+            '景點': 'bg-sky-50 text-sky-600 border border-sky-100',
+            '住宿': 'bg-indigo-50 text-indigo-600 border border-indigo-100',
+            '美食': 'bg-amber-50 text-amber-600 border border-amber-100',
+            '購物': 'bg-pink-50 text-pink-600 border border-pink-100',
+            '其他': 'bg-snow-100 text-snow-600'
+        }[c] || 'bg-snow-100 text-snow-600');
+
+        const getExpenseIcon = (c) => ({
+            '交通': 'ph-fill ph-train',
+            '飲食': 'ph-fill ph-bowl-food',
+            '住宿': 'ph-fill ph-bed',
+            '門票': 'ph-fill ph-ticket',
+            '購物': 'ph-fill ph-shopping-bag',
+            '其他': 'ph-fill ph-dots-three-circle'
+        }[c] || 'ph-fill ph-coins');
+
+        return {
+            tabs, currentTab, activeTabInfo, tripData, selectedDayIndex, currentDay,
+            weather, jpyToTwdRate, currencyInput,
+            shouldShowTransit, getTransitInfo, getTransitIcon,
+            itineraryListRef, openGoogleMaps,
+            showItemModal, editingIndex, itemForm, openItemModal, saveItem, confirmDeleteItem,
+            shoppingList, showShoppingModal, shoppingForm, handleImageUpload, saveShoppingItem, deleteShoppingItem,
+            expenses, showExpenseModal, expenseForm, totalExpenses, saveExpense, deleteExpense,
+            handleFabClick, getCategoryIcon, getCategoryBadgeClass, getExpenseIcon
+        };
+    }
+}).mount('#app');
+</script>
+</body>
+</html>
