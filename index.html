@@ -93,13 +93,14 @@
         }
         .folder-tabs-layer {
             position: relative;
-            z-index: 10;
+            z-index: 30;
             display: flex;
             align-items: flex-end;
             gap: 6px;
             padding: 0 14px;
-            margin-top: -54px;
+            margin-top: -42px;
             overflow-x: auto;
+            padding-bottom: 2px;
         }
         .folder-tab {
             position: relative;
@@ -133,7 +134,7 @@
         .sheet-content {
             position: relative;
             z-index: 20;
-            margin-top: -14px;
+            margin-top: -8px;
             background-color: #F6F4FA;
             border-top-left-radius: 26px;
             border-top-right-radius: 26px;
@@ -158,11 +159,47 @@
             background-color: #EDEAF6 !important;
             transform: scale(1.01);
         }
+
+        .home-top-row { display:flex; align-items:stretch; gap:12px; }
+        .home-title-card { flex:1; min-width:0; display:flex; align-items:center; justify-content:center; }
+        .home-brand-row { width:100%; display:flex; align-items:center; justify-content:center; gap:14px; min-width:0; }
+        .home-title-gif { display:block; height:30px; width:auto; max-width:220px; flex:0 1 auto; object-fit:contain; }
+        .home-title-copy { min-width:0; flex:1; text-align:center; }
+        .home-title-copy h1 { line-height:1.2; overflow-wrap:anywhere; }
+        .home-music-card { width: min(34%, 310px); min-width:220px; }
+        .home-cover-frame { width:100%; max-width:500px; aspect-ratio:1/1; margin:0 auto; }
+        .home-cover-frame img { width:100%; height:100%; object-fit:contain; }
+        .side-art { display:none; position:fixed; top:280px; width:min(13vw,190px); max-height:55vh; object-fit:contain; z-index:0; opacity:.92; pointer-events:none; }
+        .side-art-left { left:1vw; } .side-art-right { right:1vw; }
+        .side-art-tools { position:fixed; top:12px; z-index:80; background:white; border-radius:12px; padding:7px; font-size:10px; box-shadow:0 2px 12px #58488b22; }
+        .side-art-tools.left { left:8px; } .side-art-tools.right { right:8px; }
+        @media (min-width:1280px) { .side-art { display:block; } }
+        @media (max-width:767px) {
+            .hero-wrapper { height:180px; }
+            .hero-img { height:180px; object-fit:cover; }
+            .folder-tabs-layer { margin-top:-28px; gap:4px; padding:0 8px; }
+            .folder-tab { padding:9px 10px 16px; font-size:11px; }
+            .sheet-content { margin-top:-5px; padding-top:14px; }
+            .home-top-row { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; }
+            .home-title-card { padding:12px 10px; }
+            .home-brand-row { gap:9px; justify-content:flex-start; }
+            .home-title-gif { height:22px; width:auto; max-width:42%; }
+            .home-title-copy { text-align:left; }
+            .home-title-copy h1, .home-title-copy input { font-size:1rem; }
+            .home-title-copy p { font-size:11px; }
+            .home-music-card { grid-column:1 / -1; width:100%; min-width:0; }
+            .home-cover-frame { max-width:500px; }
+            .hero-lock-button { max-width:calc(100% - 16px); font-size:10px; }
+        }
     </style>
 </head>
 <body class="antialiased">
 
 <div id="app" class="app-shell">
+    <img v-if="sideImages.left" :src="sideImages.left" class="side-art side-art-left" alt="左側裝飾圖片">
+    <img v-if="sideImages.right" :src="sideImages.right" class="side-art side-art-right" alt="右側裝飾圖片">
+    <div v-if="isUnlocked" class="side-art-tools left">左側圖片 <input type="file" accept="image/*" @change="e => uploadSideImage(e, 'left')"><button v-if="sideImages.left" @click="sideImages.left = ''">清除</button></div>
+    <div v-if="isUnlocked" class="side-art-tools right">右側圖片 <input type="file" accept="image/*" @change="e => uploadSideImage(e, 'right')"><button v-if="sideImages.right" @click="sideImages.right = ''">清除</button></div>
 
     <!-- ==================== 頁首 Banner (250px 滿版) ==================== -->
     <header class="hero-wrapper">
@@ -175,9 +212,9 @@
         <div class="absolute inset-0 bg-gradient-to-t from-dream-900/40 via-transparent to-transparent pointer-events-none"></div>
 
         <!-- 編輯模式密碼鎖按鈕 (右上角) -->
-        <div class="absolute top-3 right-3 z-30 flex items-center gap-2">
+        <div class="absolute top-3 right-3 z-40 flex items-center gap-2">
             <button v-if="!isUnlocked" @click="showUnlockModal = true"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 backdrop-blur text-dream-700 text-xs font-bold shadow hover:bg-white transition">
+                    class="hero-lock-button inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur text-dream-700 text-xs font-bold shadow hover:bg-white transition">
                 <i class="ph-fill ph-lock-key"></i> 訪客瀏覽模式（點此解鎖編輯）
             </button>
             <button v-else @click="lockEditing"
@@ -216,6 +253,7 @@
             <span class="text-base">📸</span>
             <span>圖片庫</span>
         </button>
+        <button @click="mainTab = 'babyGallery'" :class="['folder-tab', mainTab === 'babyGallery' ? 'active' : '']"><span class="text-base">🍼</span><span>寶寶專區</span></button>
         <button @click="mainTab = 'reviews'" :class="['folder-tab', mainTab === 'reviews' ? 'active' : '']">
             <span class="text-base">✍🏻</span>
             <span>影評心得</span>
@@ -232,106 +270,48 @@
         <!-- ====================================================================
              功能 0：🏠 首頁 (標題 + 單張圖片 + 音樂播放器)
         ==================================================================== -->
-        <section v-show="mainTab === 'home'" class="max-w-3xl mx-auto space-y-5 py-2">
-            <!-- 標題區 -->
-            <div class="bg-white rounded-3xl p-6 border border-dream-100 shadow-sm text-center space-y-2">
-                <template v-if="isUnlocked">
-                    <input v-model="homeData.title"
-                           class="w-full text-center text-2xl sm:text-3xl font-bold text-dream-900 bg-dream-50/70 rounded-2xl px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-dream-300"
-                           placeholder="輸入首頁標題">
-                    <input v-model="homeData.subtitle"
-                           class="w-full text-center text-sm text-dream-500 bg-dream-50/70 rounded-xl px-3 py-1 focus:outline-none focus:ring-2 focus:ring-dream-300"
-                           placeholder="輸入副標題或歡迎詞">
-                </template>
-                <template v-else>
-                    <h1 class="text-2xl sm:text-3xl font-bold text-dream-900">{{ homeData.title }}</h1>
-                    <p class="text-sm text-dream-500">{{ homeData.subtitle }}</p>
-                </template>
-            </div>
-
-            <!-- 單張封面圖片 -->
-            <div class="bg-white rounded-3xl p-4 border border-dream-100 shadow-sm space-y-3">
-                <div class="aspect-[16/9] rounded-2xl overflow-hidden bg-dream-50 flex items-center justify-center border border-dream-100 relative">
-                    <img v-if="homeData.image" :src="homeData.image" alt="Home Cover" class="w-full h-full object-cover">
-                    <div v-else class="text-center text-dream-300 p-6">
-                        <i class="ph ph-image text-5xl mb-2"></i>
-                        <p class="text-sm">尚未設定首頁圖片（解鎖編輯後即可上傳或貼上網址）</p>
+        <section v-show="mainTab === 'home'" class="max-w-5xl mx-auto space-y-5 py-2">
+            <div class="home-top-row">
+                <div class="home-title-card bg-white rounded-3xl p-4 border border-dream-100 shadow-sm">
+                    <div class="home-brand-row">
+                                        <img class="home-title-gif" src="data:image/gif;base64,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" alt="裝飾 GIF">
+                        <div class="home-title-copy">
+                    <template v-if="isUnlocked">
+                        <input v-model="homeData.title" class="w-full text-center text-2xl sm:text-3xl font-bold text-dream-900 bg-dream-50/70 rounded-xl px-2 py-1 focus:outline-none" placeholder="輸入首頁標題">
+                        <input v-model="homeData.subtitle" class="w-full text-center text-sm text-dream-500 bg-dream-50/70 rounded-xl px-2 py-1 focus:outline-none" placeholder="輸入副標題">
+                    </template>
+                    <template v-else>
+                        <h1 class="text-2xl sm:text-3xl font-bold text-dream-900">{{ homeData.title }}</h1>
+                        <p class="text-sm text-dream-500">{{ homeData.subtitle }}</p>
+                    </template>
+                        </div>
                     </div>
+                </div>
+                <div class="home-music-card bg-white rounded-3xl p-4 border border-dream-100 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="min-w-0"><div class="text-[11px] font-bold tracking-widest text-dream-400">BGM / 音樂播放器</div><div class="text-sm font-bold text-dream-900 truncate">{{ currentTrack ? currentTrack.title : '尚未加入音樂' }}</div></div>
+                        <button v-if="isUnlocked" @click="showMusicForm = !showMusicForm" class="text-xs bg-dream-50 text-dream-700 border border-dream-200 px-2 py-1 rounded-full shrink-0">{{ showMusicForm ? '收起' : '+ 新增' }}</button>
+                    </div>
+                    <div v-if="currentTrack" class="space-y-2">
+                        <div v-if="getMusicEmbed(currentTrack.url)?.type === 'youtube'" class="rounded-xl overflow-hidden bg-black aspect-video"><iframe :src="getMusicEmbed(currentTrack.url).src" class="w-full h-full" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+                        <audio v-else controls :src="currentTrack.url" class="w-full"></audio>
+                        <div v-if="homeData.playlist.length > 1" class="flex items-center justify-center gap-3 text-xs"><button @click="prevTrack">⏮</button><span>{{ currentTrackIndex + 1 }} / {{ homeData.playlist.length }}</span><button @click="nextTrack">⏭</button></div>
+                    </div>
+                    <div v-if="homeData.playlist.length" class="space-y-1 max-h-24 overflow-y-auto">
+                        <div v-for="(track, ti) in homeData.playlist" :key="track.id" @click="currentTrackIndex = ti" class="flex items-center justify-between gap-2 text-xs rounded-lg px-2 py-1 bg-dream-50 cursor-pointer"><span class="truncate">{{ track.title }}</span><button v-if="isUnlocked" @click.stop="removeTrack(ti)" class="text-rose-400">刪除</button></div>
+                    </div>
+                    <div v-if="isUnlocked && showMusicForm" class="space-y-2"><input v-model="musicForm.title" placeholder="歌名" class="w-full border rounded-lg px-2 py-1 text-xs"><input v-model="musicForm.url" placeholder="YouTube 或 MP3 網址" class="w-full border rounded-lg px-2 py-1 text-xs"><button @click="addTrack" class="w-full bg-dream-500 text-white rounded-lg py-1.5 text-xs">加入歌單</button></div>
+                </div>
+            </div>
+            <div class="bg-white rounded-3xl p-4 border border-dream-100 shadow-sm space-y-3">
+                <div class="home-cover-frame rounded-2xl overflow-hidden bg-dream-50 flex items-center justify-center border border-dream-100">
+                    <img v-if="homeData.image" :src="homeData.image" alt="Home Cover">
+                    <div v-else class="text-center text-dream-300 p-6"><i class="ph ph-image text-5xl mb-2"></i><p class="text-sm">尚未設定首頁圖片</p></div>
                 </div>
                 <div v-if="isUnlocked" class="flex flex-wrap items-center gap-2 text-xs">
-                    <label class="cursor-pointer bg-dream-500 text-white px-3.5 py-2 rounded-xl font-medium hover:bg-dream-600 transition inline-flex items-center gap-1.5">
-                        <i class="ph ph-upload-simple"></i> 上傳圖片
-                        <input type="file" accept="image/*" class="hidden" @change="e => compressImage(e, src => homeData.image = src)">
-                    </label>
-                    <input v-model="homeData.image" placeholder="或貼上圖片網址 https://..."
-                           class="flex-1 min-w-[180px] bg-dream-50 border border-dream-200 rounded-xl px-3 py-2 focus:outline-none">
-                    <button v-if="homeData.image" @click="homeData.image = ''"
-                            class="px-3 py-2 rounded-xl bg-rose-50 text-rose-500 hover:bg-rose-100">清除</button>
-                </div>
-            </div>
-
-            <!-- 音樂播放器 -->
-            <div class="bg-white rounded-3xl p-5 border border-dream-100 shadow-sm space-y-4">
-                <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <div class="w-11 h-11 rounded-2xl bg-dream-100 text-dream-600 flex items-center justify-center shrink-0">
-                            <i class="ph-fill ph-music-notes text-xl"></i>
-                        </div>
-                        <div class="min-w-0">
-                            <div class="text-[11px] font-bold tracking-widest text-dream-400">BGM / 音樂播放器</div>
-                            <div class="text-sm font-bold text-dream-900 truncate">{{ currentTrack ? currentTrack.title : '尚未加入音樂' }}</div>
-                        </div>
-                    </div>
-                    <button v-if="isUnlocked" @click="showMusicForm = !showMusicForm"
-                            class="text-xs bg-dream-50 text-dream-700 border border-dream-200 px-3 py-1.5 rounded-full hover:bg-dream-100 shrink-0">
-                        {{ showMusicForm ? '收起設定' : '+ 新增歌曲' }}
-                    </button>
-                </div>
-
-                <!-- 播放器本體：YouTube 嵌入或 HTML5 Audio -->
-                <div v-if="currentTrack" class="space-y-3">
-                    <div v-if="getMusicEmbed(currentTrack.url)?.type === 'youtube'" class="rounded-2xl overflow-hidden bg-black aspect-video max-h-[260px] mx-auto">
-                        <iframe :src="getMusicEmbed(currentTrack.url).src"
-                                class="w-full h-full"
-                                frameborder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                allowfullscreen></iframe>
-                    </div>
-                    <audio v-else controls :src="currentTrack.url" class="w-full"></audio>
-
-                    <!-- 上一首 / 下一首 -->
-                    <div v-if="homeData.playlist.length > 1" class="flex items-center justify-center gap-3">
-                        <button @click="prevTrack" class="w-9 h-9 rounded-full bg-dream-50 text-dream-700 flex items-center justify-center hover:bg-dream-100">
-                            <i class="ph-fill ph-skip-back"></i>
-                        </button>
-                        <span class="text-xs text-dream-400">{{ currentTrackIndex + 1 }} / {{ homeData.playlist.length }}</span>
-                        <button @click="nextTrack" class="w-9 h-9 rounded-full bg-dream-50 text-dream-700 flex items-center justify-center hover:bg-dream-100">
-                            <i class="ph-fill ph-skip-forward"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- 歌單列表 -->
-                <div v-if="homeData.playlist.length" class="space-y-1.5 pt-2 border-t border-dream-50">
-                    <div v-for="(track, ti) in homeData.playlist" :key="track.id"
-                         @click="currentTrackIndex = ti"
-                         :class="['flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs cursor-pointer transition', currentTrackIndex === ti ? 'bg-dream-500 text-white font-medium' : 'bg-dream-50 text-dream-700 hover:bg-dream-100']">
-                        <div class="flex items-center gap-2 min-w-0">
-                            <i :class="currentTrackIndex === ti ? 'ph-fill ph-speaker-high' : 'ph ph-music-note'"></i>
-                            <span class="truncate">{{ track.title }}</span>
-                        </div>
-                        <button v-if="isUnlocked" @click.stop="removeTrack(ti)"
-                                :class="['px-1.5', currentTrackIndex === ti ? 'text-white/80 hover:text-white' : 'text-rose-400 hover:text-rose-600']">刪除</button>
-                    </div>
-                </div>
-
-                <!-- 新增歌曲表單 (僅解鎖時可見) -->
-                <div v-if="isUnlocked && showMusicForm" class="bg-dream-50 rounded-2xl p-3 border border-dream-100 space-y-2 text-xs">
-                    <input v-model="musicForm.title" placeholder="歌名（例如：BIGBANG - HARU HARU）" class="w-full bg-white rounded-xl px-3 py-2 border border-dream-200">
-                    <input v-model="musicForm.url" placeholder="貼上 YouTube 網址 或 .mp3 音樂直連網址" class="w-full bg-white rounded-xl px-3 py-2 border border-dream-200">
-                    <div class="flex flex-wrap gap-2">
-                        <button @click="addTrack" class="flex-1 bg-dream-500 text-white py-2 rounded-xl font-medium hover:bg-dream-600">加入歌單</button>
-                    </div>
+                    <label class="cursor-pointer bg-dream-500 text-white px-3.5 py-2 rounded-xl font-medium inline-flex items-center gap-1.5">上傳圖片 / GIF<input type="file" accept="image/*" class="hidden" @change="e => compressImage(e, src => homeData.image = src)"></label>
+                    <input v-model="homeData.image" placeholder="或貼上圖片網址 https://..." class="flex-1 min-w-[180px] bg-dream-50 border border-dream-200 rounded-xl px-3 py-2">
+                    <button v-if="homeData.image" @click="homeData.image = ''" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-500">清除</button>
                 </div>
             </div>
         </section>
@@ -800,7 +780,7 @@
                  @dragover.prevent="isDraggingGallery = true"
                  @dragleave.prevent="isDraggingGallery = false"
                  @drop.prevent="handleGalleryDrop"
-                 @click="$refs.galleryFileInput.click()"
+                 @click="$refs.babyGalleryFileInput.click()"
                  :class="['mb-4 rounded-3xl border-2 border-dashed p-6 text-center cursor-pointer transition', isDraggingGallery ? 'drop-zone-active' : 'bg-white/80 border-dream-200 hover:border-dream-400']">
                 <input ref="galleryFileInput" type="file" accept="image/*" multiple class="hidden" @change="handleGalleryFileSelect">
                 <i class="ph ph-cloud-arrow-up text-3xl text-dream-500 mb-1"></i>
@@ -814,12 +794,12 @@
                 <span v-for="(c, i) in galleryCategories" :key="c"
                       class="inline-flex items-center gap-1 bg-white border border-dream-100 text-dream-700 px-2.5 py-0.5 rounded-full">
                     {{ c }}
-                    <button @click="removeCategory('gallery', i)" class="text-rose-400 hover:text-rose-600">×</button>
+                    <button @click="removeBabyGalleryCategory(i)" class="text-rose-400 hover:text-rose-600">×</button>
                 </span>
                 <div class="inline-flex items-center gap-1">
-                    <input v-model="newGalleryCat" @keyup.enter="addCategory('gallery')" placeholder="新分類"
+                    <input v-model="newBabyGalleryCat" @keyup.enter="addBabyGalleryCategory()" placeholder="新分類"
                            class="w-24 bg-white border border-dream-200 rounded-full px-2.5 py-0.5 focus:outline-none">
-                    <button @click="addCategory('gallery')" class="bg-dream-100 text-dream-700 px-2.5 py-0.5 rounded-full font-medium">+</button>
+                    <button @click="addBabyGalleryCategory()" class="bg-dream-100 text-dream-700 px-2.5 py-0.5 rounded-full font-medium">+</button>
                 </div>
             </div>
 
@@ -844,6 +824,78 @@
                             <div v-if="img.note" class="text-[10px] text-dream-400 truncate">{{ img.note }}</div>
                         </div>
                         <button v-if="isUnlocked" @click.stop="deleteGalleryItem(img.id)" class="text-rose-400 hover:text-rose-600 text-xs shrink-0">
+                            <i class="ph ph-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================================
+             功能 4：✍🏻 影評心得 (編輯按鈕放刪除隔離 + 多段精選片段)
+        ==================================================================== -->
+        <section v-show="mainTab === 'babyGallery'">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+                    <button v-for="cat in ['全部', ...babyGalleryCategories]" :key="cat"
+                            @click="babyGalleryFilter = cat"
+                            :class="['px-3 py-1.5 rounded-full text-xs font-medium transition whitespace-nowrap', babyGalleryFilter === cat ? 'bg-dream-500 text-white shadow-sm' : 'bg-white text-dream-700 border border-dream-100']">
+                        {{ cat }}
+                    </button>
+                </div>
+                <input v-model="babyGallerySearch" placeholder="搜尋圖片標題、心得或分類..."
+                       class="bg-white border border-dream-100 rounded-full px-3.5 py-1.5 text-xs w-full sm:w-56 focus:outline-none">
+            </div>
+
+            <!-- 拖拉上傳區 (僅解鎖編輯模式顯示) -->
+            <div v-if="isUnlocked"
+                 @dragover.prevent="isDraggingBabyGallery = true"
+                 @dragleave.prevent="isDraggingBabyGallery = false"
+                 @drop.prevent="handleBabyGalleryDrop"
+                 @click="$refs.galleryFileInput.click()"
+                 :class="['mb-4 rounded-3xl border-2 border-dashed p-6 text-center cursor-pointer transition', isDraggingBabyGallery ? 'drop-zone-active' : 'bg-white/80 border-dream-200 hover:border-dream-400']">
+                <input ref="babyGalleryFileInput" type="file" accept="image/*" multiple class="hidden" @change="handleBabyGalleryFileSelect">
+                <i class="ph ph-cloud-arrow-up text-3xl text-dream-500 mb-1"></i>
+                <p class="text-sm font-bold text-dream-800">直接將相片拖拉到此處上傳（支援多張）</p>
+                <p class="text-xs text-dream-400 mt-0.5">或點擊此區域從電腦 / 手機選擇相片，自動歸類到「{{ babyGalleryFilter === '全部' ? (babyGalleryCategories[0] || '其他') : babyGalleryFilter }}」</p>
+            </div>
+
+            <!-- 分類自由增減列 (僅解鎖時顯示) -->
+            <div v-if="isUnlocked" class="flex flex-wrap items-center gap-1.5 mb-4 text-xs">
+                <span class="text-dream-400">管理分類：</span>
+                <span v-for="(c, i) in babyGalleryCategories" :key="c"
+                      class="inline-flex items-center gap-1 bg-white border border-dream-100 text-dream-700 px-2.5 py-0.5 rounded-full">
+                    {{ c }}
+                    <button @click="removeCategory('gallery', i)" class="text-rose-400 hover:text-rose-600">×</button>
+                </span>
+                <div class="inline-flex items-center gap-1">
+                    <input v-model="newGalleryCat" @keyup.enter="addCategory('gallery')" placeholder="新分類"
+                           class="w-24 bg-white border border-dream-200 rounded-full px-2.5 py-0.5 focus:outline-none">
+                    <button @click="addCategory('gallery')" class="bg-dream-100 text-dream-700 px-2.5 py-0.5 rounded-full font-medium">+</button>
+                </div>
+            </div>
+
+            <div v-if="filteredBabyGallery.length === 0" class="bg-white/70 border border-dashed border-dream-200 rounded-3xl p-12 text-center text-dream-400">
+                <i class="ph ph-images text-4xl mb-2 opacity-60"></i>
+                <p class="text-sm">尚無符合的圖片{{ isUnlocked ? '，拖拉相片到上方即可新增' : '' }}</p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5">
+                <div v-for="img in filteredBabyGallery" :key="img.id"
+                     @click="openBabyGalleryDetail(img)"
+                     class="zoom-card bg-white rounded-2xl overflow-hidden border border-dream-100 shadow-sm cursor-pointer">
+                    <div class="aspect-[4/3] bg-dream-50 relative overflow-hidden">
+                        <img :src="img.src" class="w-full h-full object-cover">
+                        <span class="absolute top-2 left-2 bg-dream-900/60 text-white text-[10px] px-2 py-0.5 rounded-full backdrop-blur-sm">
+                            {{ img.category }}
+                        </span>
+                    </div>
+                    <div class="p-2.5 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="text-xs font-medium text-dream-900 truncate">{{ img.title }}</div>
+                            <div v-if="img.note" class="text-[10px] text-dream-400 truncate">{{ img.note }}</div>
+                        </div>
+                        <button v-if="isUnlocked" @click.stop="deleteBabyGalleryItem(img.id)" class="text-rose-400 hover:text-rose-600 text-xs shrink-0">
                             <i class="ph ph-trash"></i>
                         </button>
                     </div>
@@ -1238,7 +1290,7 @@
                     <div>
                         <label class="text-[11px] text-dream-400 block mb-1">分類</label>
                         <select v-model="galleryEditForm.category" class="w-full rounded-xl border border-dream-200 px-3 py-2 bg-dream-50">
-                            <option v-for="c in galleryCategories" :key="c" :value="c">{{ c }}</option>
+                            <option v-for="c in (lightboxImage.isBabyGallery ? babyGalleryCategories : galleryCategories)" :key="c" :value="c">{{ c }}</option>
                         </select>
                     </div>
                     <div>
@@ -1246,7 +1298,7 @@
                         <textarea v-model="galleryEditForm.note" rows="3" placeholder="寫下當時的心情、地點或小故事..." class="w-full rounded-xl border border-dream-200 px-3 py-2 bg-dream-50"></textarea>
                     </div>
                     <div class="flex gap-2 pt-1">
-                        <button @click="deleteGalleryItem(lightboxImage.id); lightboxImage = null"
+                        <button @click="(lightboxImage.isBabyGallery ? deleteBabyGalleryItem : deleteGalleryItem)(lightboxImage.id); lightboxImage = null"
                                 class="px-4 py-2 rounded-xl bg-rose-50 text-rose-500 text-xs font-medium">刪除相片</button>
                         <button @click="saveGalleryDetail"
                                 class="flex-1 py-2 rounded-xl bg-dream-500 text-white text-xs font-bold">儲存修改</button>
@@ -1294,6 +1346,14 @@ createApp({
             sessionStorage.removeItem('kuromi_unlocked');
         };
 
+        // 左右側裝飾圖片
+        const sideImages = ref(JSON.parse(localStorage.getItem('kuromi_side_images_v1') || '{"left":"","right":""}'));
+        watch(sideImages, v => localStorage.setItem('kuromi_side_images_v1', JSON.stringify(v)), { deep: true });
+        const uploadSideImage = (event, side) => {
+            const file = event.target.files && event.target.files[0]; if (!file) return;
+            const reader = new FileReader(); reader.onload = e => { sideImages.value[side] = e.target.result; };
+            reader.readAsDataURL(file); event.target.value = '';
+        };
         // 預設進入「首頁」
         const mainTab = ref('home');
         const travelSubTabs = [
@@ -1310,7 +1370,7 @@ createApp({
             image: '',
             playlist: []
         };
-        const homeData = ref(JSON.parse(localStorage.getItem('kuromi_home_v1') || 'null') || defaultHome);
+        const homeData = ref({ ...defaultHome, ...(JSON.parse(localStorage.getItem('kuromi_home_v1') || 'null') || {}) });
         watch(homeData, v => localStorage.setItem('kuromi_home_v1', JSON.stringify(v)), { deep: true });
 
         const currentTrackIndex = ref(0);
@@ -1391,6 +1451,10 @@ createApp({
         const shoppingList = ref(JSON.parse(localStorage.getItem('kuromi_shopping_v2')) || []);
         const diaries = ref(JSON.parse(localStorage.getItem('kuromi_diaries_v1')) || []);
         const galleryItems = ref(JSON.parse(localStorage.getItem('kuromi_gallery_v2')) || []);
+        const babyGalleryItems = ref(JSON.parse(localStorage.getItem('kuromi_baby_gallery_v1') || '[]'));
+        const babyGalleryCategories = ref(JSON.parse(localStorage.getItem('kuromi_baby_gallery_cats_v1') || '["寶寶日常","紀念日","其他"]'));
+        watch(babyGalleryItems, v => localStorage.setItem('kuromi_baby_gallery_v1', JSON.stringify(v)), { deep: true });
+        watch(babyGalleryCategories, v => localStorage.setItem('kuromi_baby_gallery_cats_v1', JSON.stringify(v)), { deep: true });
         const reviews = ref(JSON.parse(localStorage.getItem('kuromi_reviews_v2')) || []);
         const links = ref(JSON.parse(localStorage.getItem('kuromi_links_v2')) || []);
 
@@ -1522,6 +1586,13 @@ createApp({
 
         const compressFile = (file, cb) => {
             if (!file || !file.type.startsWith('image/')) return;
+            // GIF 必須直接保存原始檔案，Canvas 會令動畫變成靜態圖
+            if (file.type === 'image/gif' || /\.gif$/i.test(file.name || '')) {
+                const gifReader = new FileReader();
+                gifReader.onload = ev => cb(ev.target.result, file.name);
+                gifReader.readAsDataURL(file);
+                return;
+            }
             const reader = new FileReader();
             reader.onload = ev => {
                 const img = new Image();
@@ -1751,7 +1822,8 @@ createApp({
         };
         const saveGalleryDetail = () => {
             if (!lightboxImage.value) return;
-            const target = galleryItems.value.find(x => x.id === lightboxImage.value.id);
+            const sourceItems = lightboxImage.value.isBabyGallery ? babyGalleryItems : galleryItems;
+            const target = sourceItems.value.find(x => x.id === lightboxImage.value.id);
             if (target) {
                 target.title = galleryEditForm.value.title.trim() || '未命名圖片';
                 target.category = galleryEditForm.value.category;
@@ -1760,6 +1832,30 @@ createApp({
             lightboxImage.value = null;
         };
         const deleteGalleryItem = id => { if (confirm('確定刪除此圖片？')) galleryItems.value = galleryItems.value.filter(x => x.id !== id); };
+
+        // 寶寶專區：獨立圖片庫，與一般圖片庫分開儲存
+        const babyGalleryFilter = ref('全部');
+        const babyGallerySearch = ref('');
+        const isDraggingBabyGallery = ref(false);
+        const newBabyGalleryCat = ref('');
+        const filteredBabyGallery = computed(() => {
+            const q = babyGallerySearch.value.trim().toLowerCase();
+            return babyGalleryItems.value.filter(i => (babyGalleryFilter.value === '全部' || i.category === babyGalleryFilter.value) &&
+                (!q || [i.title, i.category, i.note].some(v => (v || '').toLowerCase().includes(q))));
+        });
+        const addBabyGalleryFiles = files => {
+            const cat = babyGalleryFilter.value === '全部' ? (babyGalleryCategories.value[0] || '其他') : babyGalleryFilter.value;
+            Array.from(files || []).forEach(file => compressFile(file, (image, name) => babyGalleryItems.value.unshift({
+                id: Date.now().toString() + Math.random().toString(36).slice(2, 7),
+                title: (name || '未命名圖片').replace(/\.[^.]+$/, ''), category: cat, note: '', src: image
+            })));
+        };
+        const handleBabyGalleryDrop = e => { isDraggingBabyGallery.value = false; if (isUnlocked.value) addBabyGalleryFiles(e.dataTransfer.files); };
+        const handleBabyGalleryFileSelect = e => { addBabyGalleryFiles(e.target.files); e.target.value = ''; };
+        const addBabyGalleryCategory = () => { const v = newBabyGalleryCat.value.trim(); if (v && !babyGalleryCategories.value.includes(v)) babyGalleryCategories.value.push(v); newBabyGalleryCat.value = ''; };
+        const removeBabyGalleryCategory = idx => { if (confirm('確定要刪除此分類嗎？')) babyGalleryCategories.value.splice(idx, 1); };
+        const openBabyGalleryDetail = img => { lightboxImage.value = { ...img, isDiaryOnly: false, isBabyGallery: true }; galleryEditForm.value = { title: img.title || '', category: img.category || '', note: img.note || '' }; };
+        const deleteBabyGalleryItem = id => { if (confirm('確定刪除此圖片？')) babyGalleryItems.value = babyGalleryItems.value.filter(x => x.id !== id); };
 
         // 影評心得 (新增與編輯共用 Modal)
         const reviewFilter = ref('全部');
@@ -1861,7 +1957,7 @@ createApp({
 
         return {
             isUnlocked, showUnlockModal, passwordInput, passwordError, submitPassword, lockEditing,
-            mainTab, travelSubTabs, travelSubTab,
+            mainTab, travelSubTabs, travelSubTab, sideImages, uploadSideImage,
             homeData, currentTrackIndex, currentTrack, showMusicForm, musicForm, getMusicEmbed, addTrack, removeTrack, prevTrack, nextTrack,
             tripData, selectedDayIndex, currentDay, addNewDay,
             syncWeatherSlot, currencyOptions, fromCurrency, toCurrency, currentExchangeRate, currencyInput, fetchRates, swapCurrencies,
@@ -1874,6 +1970,9 @@ createApp({
             showItemModal, editingIndex, itemForm, openItemModal, saveItem, confirmDeleteItem,
             shoppingList, showShoppingModal, shoppingForm, saveShoppingItem, deleteShoppingItem,
             galleryFilter, gallerySearch, isDraggingGallery, filteredGallery, handleGalleryDrop, handleGalleryFileSelect,
+            babyGalleryItems, babyGalleryCategories, babyGalleryFilter, babyGallerySearch, isDraggingBabyGallery, filteredBabyGallery,
+            handleBabyGalleryDrop, handleBabyGalleryFileSelect, newBabyGalleryCat, addBabyGalleryCategory, removeBabyGalleryCategory,
+            openBabyGalleryDetail, deleteBabyGalleryItem,
             lightboxImage, galleryEditForm, openGalleryDetail, saveGalleryDetail, deleteGalleryItem,
             reviewFilter, reviewSearch, filteredReviews, showReviewModal, editingReviewId, reviewForm, openEditReview, saveReview, deleteReview,
             linkFilter, linkSearch, filteredLinks, showLinkModal, linkForm, saveLink, deleteLink,
