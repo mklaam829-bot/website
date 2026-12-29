@@ -169,7 +169,7 @@
     <!-- ==================== 頁首 Banner (250px 滿版) ==================== -->
     <header class="hero-wrapper">
         <!-- ⚠️ 請將 src="image_0a77bf.jpg" 換成你的圖片檔名 (1920x400) -->
-        <img src="banner.jpeg"
+        <img src="image_0a77bf.jpg"
              onerror="this.style.opacity='0'"
              alt="Banner"
              class="hero-img">
@@ -655,12 +655,24 @@
                         <div v-if="r.clips && r.clips.length" class="mt-3 space-y-1.5">
                             <div class="text-[11px] font-medium text-dream-500">精選片段 ({{ r.clips.length }})</div>
                             <div v-for="(clip, ci) in r.clips" :key="ci"
-                                 class="bg-dream-50 border border-dream-100 rounded-xl p-2 text-xs">
+                                 class="bg-dream-50 border border-dream-100 rounded-xl p-2 text-xs space-y-1.5">
                                 <div class="flex items-center justify-between gap-2">
                                     <span class="font-medium text-dream-800 truncate">{{ clip.label || ('片段 ' + (ci + 1)) }}</span>
-                                    <a v-if="clip.url" :href="clip.url" target="_blank" class="text-dream-600 underline shrink-0">開啟</a>
+                                    <a v-if="clip.url" :href="clip.url" target="_blank" class="text-dream-600 underline shrink-0">原連結</a>
                                 </div>
-                                <p v-if="clip.quote" class="text-[11px] text-dream-600 mt-1 italic">「{{ clip.quote }}」</p>
+                                <div v-if="clip.url && getEmbedInfo(clip.url)" class="rounded-lg overflow-hidden bg-black aspect-video">
+                                    <iframe v-if="getEmbedInfo(clip.url).type === 'iframe'"
+                                            :src="getEmbedInfo(clip.url).src"
+                                            class="w-full h-full"
+                                            frameborder="0"
+                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                            allowfullscreen></iframe>
+                                    <video v-else-if="getEmbedInfo(clip.url).type === 'video'"
+                                           :src="getEmbedInfo(clip.url).src"
+                                           controls
+                                           class="w-full h-full object-contain"></video>
+                                </div>
+                                <p v-if="clip.quote" class="text-[11px] text-dream-600 italic">「{{ clip.quote }}」</p>
                             </div>
                         </div>
                     </div>
@@ -839,7 +851,7 @@
                             <button @click="reviewForm.clips.splice(ci, 1)" class="text-rose-400 px-1.5">×</button>
                         </div>
                         <input v-model="clip.quote" placeholder="對白或重點筆記" class="w-full bg-dream-50 rounded px-2 py-1">
-                        <input v-model="clip.url" placeholder="片段連結 (YouTube / 雲端，選填)" class="w-full bg-dream-50 rounded px-2 py-1">
+                        <input v-model="clip.url" placeholder="片段連結 (貼 YouTube 或 .mp4 網址即可直接嵌入播放)" class="w-full bg-dream-50 rounded px-2 py-1">
                     </div>
                 </div>
             </div>
@@ -1011,6 +1023,23 @@ createApp({
         onMounted(() => { fetchRates(); nextTick(initSortable); });
         watch([selectedDayIndex, mainTab, travelSubTab], () => nextTick(initSortable));
 
+
+        // 將 YouTube / 直連影片網址轉成可嵌入的資訊
+        const getEmbedInfo = (url) => {
+            if (!url) return null;
+            const u = url.trim();
+            // YouTube (youtu.be, watch?v=, shorts/, embed/)
+            const ytMatch = u.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+            if (ytMatch) {
+                return { type: 'iframe', src: `https://www.youtube.com/embed/${ytMatch[1]}` };
+            }
+            // 直連影片檔 (.mp4 / .webm / .mov / .ogg)
+            if (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(u)) {
+                return { type: 'video', src: u };
+            }
+            return null;
+        };
+
         const openGoogleMaps = (q) => q && window.open(`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}`, '_blank');
 
         const compressImage = (e, cb) => {
@@ -1175,6 +1204,7 @@ createApp({
             galleryFilter, gallerySearch, filteredGallery, showGalleryModal, galleryForm, lightboxImage, saveGalleryItem, deleteGalleryItem,
             reviewFilter, reviewSearch, filteredReviews, showReviewModal, reviewForm, saveReview, deleteReview,
             linkFilter, linkSearch, filteredLinks, showLinkModal, linkForm, saveLink, deleteLink,
+            getEmbedInfo,
             showFab, handleFabClick, getCategoryIcon, getCategoryBadgeClass
         };
     }
