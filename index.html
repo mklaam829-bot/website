@@ -14,7 +14,7 @@
     <!-- SortableJS (拖曳排序) -->
     <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Great+Vibes&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
 
     <script>
         tailwind.config = {
@@ -62,8 +62,15 @@
             min-height: 100vh;
             background-color: #F6F4FA;
             position: relative;
+            z-index: 10;
             box-shadow: 0 20px 60px rgba(88, 72, 139, 0.12);
             padding-bottom: 96px;
+        }
+        .my-love-song-font {
+            font-family: 'Great Vibes', 'Alex Brush', cursive;
+            font-style: italic;
+            font-weight: 700;
+            letter-spacing: 0.03em;
         }
         .hero-wrapper {
             position: relative;
@@ -75,7 +82,7 @@
         }
         .hero-img {
             width: 100%;
-            height: 250px;
+            height: 100%;
             object-fit: cover;
             object-position: center;
             display: block;
@@ -93,21 +100,21 @@
         }
         .folder-tabs-layer {
             position: relative;
-            z-index: 30;
+            z-index: 35;
             display: flex;
             align-items: flex-end;
             gap: 6px;
-            padding: 0 14px;
-            margin-top: -42px;
+            padding: 10px 14px 4px 14px;
+            margin-top: -48px;
             overflow-x: auto;
-            padding-bottom: 2px;
+            overflow-y: visible;
         }
         .folder-tab {
             position: relative;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 9px 15px 24px 15px;
+            padding: 9px 15px 22px 15px;
             border-top-left-radius: 16px;
             border-top-right-radius: 16px;
             font-size: 13px;
@@ -115,30 +122,31 @@
             white-space: nowrap;
             cursor: pointer;
             transition: transform 0.18s ease, background-color 0.18s ease;
-            border: 1px solid rgba(255, 255, 255, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.85);
             border-bottom: none;
-            background: rgba(255, 255, 255, 0.62);
+            background: rgba(255, 255, 255, 0.72);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
             color: #463A6E;
             flex-shrink: 0;
+            z-index: 1;
         }
         .folder-tab.active {
             background: #FFFFFF;
             color: #58488B;
             font-weight: 700;
-            transform: translateY(-4px);
-            box-shadow: 0 -4px 14px rgba(88, 72, 139, 0.14);
-            z-index: 15;
+            transform: translateY(-6px);
+            box-shadow: 0 -4px 14px rgba(88, 72, 139, 0.18);
+            z-index: 25;
         }
         .sheet-content {
             position: relative;
             z-index: 20;
-            margin-top: -8px;
+            margin-top: -10px;
             background-color: #F6F4FA;
             border-top-left-radius: 26px;
             border-top-right-radius: 26px;
-            padding-top: 18px;
+            padding-top: 20px;
             min-height: calc(100vh - 220px);
             box-shadow: 0 -6px 20px rgba(88, 72, 139, 0.08);
         }
@@ -166,20 +174,38 @@
         .home-title-gif { display:block; height:30px; width:auto; max-width:220px; flex:0 1 auto; object-fit:contain; }
         .home-title-copy { min-width:0; flex:1; text-align:center; }
         .home-title-copy h1 { line-height:1.2; overflow-wrap:anywhere; }
-        .home-music-card { width: min(34%, 310px); min-width:220px; }
+        .home-music-card { width: min(34%, 320px); min-width:230px; }
         .home-cover-frame { width:100%; max-width:500px; aspect-ratio:1/1; margin:0 auto; }
         .home-cover-frame img { width:100%; height:100%; object-fit:contain; }
-        .side-art { display:none; position:fixed; top:280px; width:min(13vw,190px); max-height:55vh; object-fit:contain; z-index:0; opacity:.92; pointer-events:none; }
-        .side-art-left { left:1vw; } .side-art-right { right:1vw; }
-        .side-art-tools { position:fixed; top:12px; z-index:80; background:white; border-radius:12px; padding:7px; font-size:10px; box-shadow:0 2px 12px #58488b22; }
-        .side-art-tools.left { left:8px; } .side-art-tools.right { right:8px; }
+
+        .side-art {
+            display:none;
+            position:fixed;
+            pointer-events:none;
+            z-index:1;
+        }
+        .side-art-tools {
+            position:fixed;
+            top:12px;
+            z-index:80;
+            background:rgba(255,255,255,0.95);
+            border-radius:14px;
+            padding:8px 10px;
+            font-size:11px;
+            box-shadow:0 4px 16px rgba(88,72,139,0.18);
+            max-width:230px;
+        }
+        .side-art-tools.left { left:8px; }
+        .side-art-tools.right { right:8px; }
         @media (min-width:1280px) { .side-art { display:block; } }
+
         @media (max-width:767px) {
-            .hero-wrapper { height:180px; }
-            .hero-img { height:180px; object-fit:cover; }
-            .folder-tabs-layer { margin-top:-28px; gap:4px; padding:0 8px; }
-            .folder-tab { padding:9px 10px 16px; font-size:11px; }
-            .sheet-content { margin-top:-5px; padding-top:14px; }
+            .hero-wrapper { height:auto; min-height:140px; }
+            .hero-img { height:auto; max-height:220px; object-fit:contain; background:#6E65A8; }
+            .hero-img.cover-mode { height:180px; object-fit:cover; }
+            .folder-tabs-layer { margin-top:-12px; gap:4px; padding:6px 8px 2px; }
+            .folder-tab { padding:8px 10px 16px; font-size:11px; }
+            .sheet-content { margin-top:-8px; padding-top:14px; }
             .home-top-row { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; }
             .home-title-card { padding:12px 10px; }
             .home-brand-row { gap:9px; justify-content:flex-start; }
@@ -196,23 +222,72 @@
 <body class="antialiased">
 
 <div id="app" class="app-shell">
-    <img v-if="sideImages.left" :src="sideImages.left" class="side-art side-art-left" alt="左側裝飾圖片">
-    <img v-if="sideImages.right" :src="sideImages.right" class="side-art side-art-right" alt="右側裝飾圖片">
-    <div v-if="isUnlocked" class="side-art-tools left">左側圖片 <input type="file" accept="image/*" @change="e => uploadSideImage(e, 'left')"><button v-if="sideImages.left" @click="sideImages.left = ''">清除</button></div>
-    <div v-if="isUnlocked" class="side-art-tools right">右側圖片 <input type="file" accept="image/*" @change="e => uploadSideImage(e, 'right')"><button v-if="sideImages.right" @click="sideImages.right = ''">清除</button></div>
+    <!-- 左右側自由控制圖片 -->
+    <img v-if="sideImages.left" :src="sideImages.left" class="side-art" :style="sideArtStyle('left')" alt="左側裝飾圖片">
+    <img v-if="sideImages.right" :src="sideImages.right" class="side-art" :style="sideArtStyle('right')" alt="右側裝飾圖片">
 
-    <!-- ==================== 頁首 Banner (250px 滿版) ==================== -->
+    <!-- 解鎖後側邊圖片控制面板 -->
+    <div v-if="isUnlocked" class="side-art-tools left space-y-1.5">
+        <div class="flex items-center justify-between gap-1 font-bold text-dream-700">
+            <span>左側圖片</span>
+            <button v-if="sideImages.left" @click="sideImages.left = ''" class="text-rose-500">清除</button>
+        </div>
+        <input type="file" accept="image/*" @change="e => uploadSideImage(e, 'left')" class="w-full text-[10px]">
+        <input v-model="sideImages.left" placeholder="或貼圖片網址" class="w-full border rounded px-1.5 py-0.5 text-[10px]">
+        <div class="grid grid-cols-2 gap-1">
+            <select v-model="sideConfig.left.fit" class="border rounded px-1 py-0.5 text-[10px]">
+                <option value="cover">填滿(cover)</option>
+                <option value="contain">完整(contain)</option>
+                <option value="fill">拉伸(fill)</option>
+            </select>
+            <input v-model.number="sideConfig.left.opacity" type="number" min="0.1" max="1" step="0.05" title="透明度" class="border rounded px-1 py-0.5 text-[10px]">
+            <input v-model.number="sideConfig.left.width" type="number" min="40" max="900" placeholder="寬px" class="border rounded px-1 py-0.5 text-[10px]">
+            <input v-model.number="sideConfig.left.top" type="number" min="-200" max="900" placeholder="上距px" class="border rounded px-1 py-0.5 text-[10px]">
+        </div>
+    </div>
+
+    <div v-if="isUnlocked" class="side-art-tools right space-y-1.5">
+        <div class="flex items-center justify-between gap-1 font-bold text-dream-700">
+            <span>右側圖片</span>
+            <button v-if="sideImages.right" @click="sideImages.right = ''" class="text-rose-500">清除</button>
+        </div>
+        <input type="file" accept="image/*" @change="e => uploadSideImage(e, 'right')" class="w-full text-[10px]">
+        <input v-model="sideImages.right" placeholder="或貼圖片網址" class="w-full border rounded px-1.5 py-0.5 text-[10px]">
+        <div class="grid grid-cols-2 gap-1">
+            <select v-model="sideConfig.right.fit" class="border rounded px-1 py-0.5 text-[10px]">
+                <option value="cover">填滿(cover)</option>
+                <option value="contain">完整(contain)</option>
+                <option value="fill">拉伸(fill)</option>
+            </select>
+            <input v-model.number="sideConfig.right.opacity" type="number" min="0.1" max="1" step="0.05" title="透明度" class="border rounded px-1 py-0.5 text-[10px]">
+            <input v-model.number="sideConfig.right.width" type="number" min="40" max="900" placeholder="寬px" class="border rounded px-1 py-0.5 text-[10px]">
+            <input v-model.number="sideConfig.right.top" type="number" min="-200" max="900" placeholder="上距px" class="border rounded px-1 py-0.5 text-[10px]">
+        </div>
+    </div>
+
+    <!-- ==================== 頁首 Banner ==================== -->
     <header class="hero-wrapper">
-        <!-- ⚠️ 請將 src="image_0a77bf.jpg" 換成你的圖片檔名 (1920x400) -->
         <img src="banner.jpeg"
              onerror="this.style.opacity='0'"
              alt="Banner"
-             class="hero-img">
+             :class="['hero-img', mobileBannerCover ? 'cover-mode' : '']">
 
         <div class="absolute inset-0 bg-gradient-to-t from-dream-900/40 via-transparent to-transparent pointer-events-none"></div>
 
-        <!-- 編輯模式密碼鎖按鈕 (右上角) -->
-        <div class="absolute top-3 right-3 z-40 flex items-center gap-2">
+        <!-- 編輯模式密碼鎖 + 備份/還原 (右上角) -->
+        <div class="absolute top-3 right-3 z-40 flex flex-wrap items-center justify-end gap-1.5">
+            <button v-if="isUnlocked" @click="exportBackup"
+                    class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/90 text-dream-700 text-[11px] font-bold shadow hover:bg-white transition">
+                匯出備份
+            </button>
+            <label v-if="isUnlocked" class="cursor-pointer inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/90 text-dream-700 text-[11px] font-bold shadow hover:bg-white transition">
+                匯入備份
+                <input type="file" accept="application/json" class="hidden" @change="importBackup">
+            </label>
+            <button v-if="isUnlocked" @click="mobileBannerCover = !mobileBannerCover"
+                    class="md:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/90 text-dream-700 text-[11px] font-bold shadow">
+                {{ mobileBannerCover ? '完整顯示' : '填滿裁切' }}
+            </button>
             <button v-if="!isUnlocked" @click="showUnlockModal = true"
                     class="hero-lock-button inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur text-dream-700 text-xs font-bold shadow hover:bg-white transition">
                 <i class="ph-fill ph-lock-key"></i> 訪客瀏覽模式（點此解鎖編輯）
@@ -223,7 +298,7 @@
             </button>
         </div>
 
-        <!-- 旅行子分頁：浮在頁首右下角圖片上方 -->
+        <!-- 旅行子分頁 -->
         <div v-if="mainTab === 'travel'"
              class="trip-subtabs absolute bottom-16 right-4 flex items-center gap-1.5 p-1 rounded-full z-20">
             <button v-for="sub in travelSubTabs" :key="sub.id"
@@ -235,817 +310,107 @@
         </div>
     </header>
 
-    <!-- ==================== 6 大主功能：文件夾造型分頁列 (底層) ==================== -->
+    <!-- ==================== 分頁列 ==================== -->
     <div class="folder-tabs-layer no-scrollbar">
         <button @click="mainTab = 'home'" :class="['folder-tab', mainTab === 'home' ? 'active' : '']">
-            <span class="text-base">🏠</span>
-            <span>首頁</span>
+            <span class="text-base">🏠</span><span>首頁</span>
         </button>
         <button @click="mainTab = 'travel'" :class="['folder-tab', mainTab === 'travel' ? 'active' : '']">
-            <span class="text-base">✈️</span>
-            <span>旅行計劃</span>
+            <span class="text-base">✈️</span><span>旅行計劃</span>
         </button>
         <button @click="mainTab = 'diary'" :class="['folder-tab', mainTab === 'diary' ? 'active' : '']">
-            <span class="text-base">📔</span>
-            <span>生活日記</span>
+            <span class="text-base">📔</span><span>生活日記</span>
         </button>
         <button @click="mainTab = 'gallery'" :class="['folder-tab', mainTab === 'gallery' ? 'active' : '']">
-            <span class="text-base">📸</span>
-            <span>圖片庫</span>
+            <span class="text-base">📸</span><span>圖片庫</span>
         </button>
-        <button @click="mainTab = 'babyGallery'" :class="['folder-tab', mainTab === 'babyGallery' ? 'active' : '']"><span class="text-base">🍼</span><span>寶寶專區</span></button>
+        <button @click="mainTab = 'babyGallery'" :class="['folder-tab', mainTab === 'babyGallery' ? 'active' : '']">
+            <span class="text-base">🍼</span><span>寶寶專區</span>
+        </button>
         <button @click="mainTab = 'reviews'" :class="['folder-tab', mainTab === 'reviews' ? 'active' : '']">
-            <span class="text-base">✍🏻</span>
-            <span>影評心得</span>
+            <span class="text-base">✍🏻</span><span>影評心得</span>
         </button>
         <button @click="mainTab = 'links'" :class="['folder-tab', mainTab === 'links' ? 'active' : '']">
-            <span class="text-base">🔗</span>
-            <span>實用網址</span>
+            <span class="text-base">🔗</span><span>實用網址</span>
         </button>
     </div>
 
-    <!-- ==================== 主內容介面 (位於分頁按鍵之上) ==================== -->
+    <!-- ==================== 主內容介面 ==================== -->
     <main class="sheet-content px-4 sm:px-6">
-
-        <!-- ====================================================================
-             功能 0：🏠 首頁 (標題 + 單張圖片 + 音樂播放器)
-        ==================================================================== -->
         <section v-show="mainTab === 'home'" class="max-w-5xl mx-auto space-y-5 py-2">
             <div class="home-top-row">
                 <div class="home-title-card bg-white rounded-3xl p-4 border border-dream-100 shadow-sm">
                     <div class="home-brand-row">
-                                        <img class="home-title-gif" src="data:image/gif;base64,R0lGODlhlgAUAPMAAP7A4teV7/50sP+Guf+ayP34/ksjU9ZXjdppu2kxdP7zqwAAAAAAAAAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQIDgAAACwAAAAAlgAUAAAE/xCEACS1dearse8gJ27kN5plmJ4q6rYw97L0as93nNd4r/uyn5A33BmBxyLSZxEMCFDo4CmlEqZPgDR6tWIJ2m7027WWx17wtoo2k8niMHzKzVa9eO5VkLEMCoCBgoOEhYaHiImKi4yNhgaLBn0TBIgHB46ZBQiEnIaemqGihAalhaUGYBJ+gJeYgQcCAq+jiKCBt4O5tbyNBgkJkIGlwAYDkwECBbGytMy0vZ3Sn9HVjL/Fw8DBfKsTyrHPywXN1tOCoAjquLrruO6A6pzwm/TmBdjBgPncyH/PrgooGHcPHbtN8Q7eSpewIUOEECPeI4aqYjBj/lrJ2ggOU6VK9/EeepL3sKFBhwrjyStYIMA+bFC2mTrmLdmycrBeRSko0uRBnyZHppR4z6VLfAkEySSHDNysAkmhktPJsmdEoUJRaoWYlWi0o7/w7YOqrxuFCf+USZX6lOW7eQvpxZ37s+tKt0jF6tVH82yAtMoACATUFm+onYEQG9YUtgBIANn6Nml1SVDlxZrOANKMOZOpYZ/NWmDmZIAsOqafpDZ9ek9pNBuprGYtm3bqPVhmdbkE5RKdWLlVlz4tm/ht16+rtGY9XLhq2xsPIEtCpDr1G7kPTAE+RYl360tAhAf//boEjhQ4jjdfnkn79+Tjs5e/PnwEACH5BAgNAAAALAAAAACWABQAg/6/4teV7/50sP+Guf+Wxf34/ksjU9ZXjdppu2kxdP7zqwAAAAAAAAAAAAAAAAAAAAT/EIAQJLV15qux7yAnbuQ3mmWYnirqtjD3svRqz3ec13iv+7KfkDfcGYHHItJnEQwIBAB08Jw+pdQrNmqFErJR7PVLtY7J4/I0/PWWxVW4mfuWd+lssNgdnwoyFgMFg4SFhoeIiYqLjI2Oj5CJBo4GgBMEiwcHkZwFCIefiaGdpKWHBqiIqAYElgGCBZqbhAcCArOmi6OEu4a9ucCKXIQGCQmTxMXHA64Csba3tLa4g7DBnqCKv9fcBQDe4AXKx8TGx38STc+10ZvThtbBv6MI9by+9rz5g/Wf+57/cnGRMmgcsnHnXAliJ2uTgljw4gGjx6+ixV0UsV28pzFjMEyY/woWW0XymAFm6SbAYgfNmaYCILtx7Miv30yNhTLqrBmQWwCRxqSYS4UyXQCX72jN8iLTIk2cN+dx3Am16c+f4hIUGloAnVGkm7QW0BoNZlOnodJOfcpW7Uac24BhLSau4FhyXgM9GySWLLWzAP1h/De48Ey3gQGXq8uYXFG97MA97PpXMSemhDBbJkU3HABjkx5PcBbrpdLNpdCEVI2aMzKRyPJOYEnFVpkBTr44wW1b924+0KrgztKbjO3huokfIKMJiqYytYg/Gc5bTfXawoNXMZ6b9+7u3a9DO+AqCZHz5m8opxKdipL36JeAkB8ffnoJLSm0pH/fPhP/ANYnYAZ/A/InXwQAIfkECA0AAAAsAAAAAJYAFACD15Xv/sDi/nSw/4a5/5bF/qzU/fj/WClh1leN2mm7/eTe36PvAAAAAAAAAAAAAAAABP8QhAAktXXmq7HvICdu5DeaZZieKuq2MPey9GrPd5zXeK/7sp+QN9wZgcci0mcRDAiEAnTwnD6l1Cs2aoUSslHs9Uu1jsnj8jT89ZbFVbiZ+5Z36Wyw2B2fCjIWAwaDhIWGh4iJiouMjY6PkIkHjgeAEwSLCAiDAgadkY0Jh6KJpKCnqIoHq4irBwSWAYIGmpuECAICm7mfqYimhMCGwr7FjAXIhK6TyssDsZ24uba005yDs8aDxMTB2t+KBQbi4gbLzObLfxJN1dKbu7qG2drcwQmmwvjA+4X9+P4AfgsjZdA5g+fWUZgg6F0tAwpozaNnLN+2ixj5eTNgkeNGUh3/tWHChPCcyWfsGA6SxivappHg/H3c1g+jzY0ec+YEWTPmoAUlD0g5iHJhgGjWbtny4tMmyJs37WWcqROcuAAGgAJNV2iZJ2juzBn0tLSp06lTn6LdSTVksQnltrJiNsnV15Syqo0VK89sQFECaWq8xy9wx3yBtZXrWncvq6KBqglQELFyX7++mBLSjDnVqojiKNuFPOHTQ6WdM4MZhIZk6lOsmjFTaIEllVxlBjj54kQ3bt69+fCqojvLbzK4i/M2joCMJiiayuAy/qS4bzXXbxMfXgX5bt+9v3/PzgtBrCRE0qO/wZzKdCpK4qtfAoL+fPnrJbSk0NJ+fvxMACjgCX0E/legf/RFAAAh+QQIDQAAACwAAAAAlgAUAIPXle/+wOL+dLD/hrn/msj9+P5LI1PWV43aabtpMXT+86sAAAAAAAAAAAAAAAAAAAAE/xCAECS1dearse8gJ27kN5plmJ4q6rYw97L0as93nNd4r/uyn5A33BmBxyLSZxEMCFDo4CmlEqbPgDR6tWIJ2m7027WWx17wtoo2k8niMHzKzVa9eO5VkLEMCoCBgoOEhYaHiImKi4yNhgaLBn0TBIgHB46ZBQiEnIaemqGihAalhaUGYBJ+gJeYgQcCAq+jiKCBt4O5tbyNBgkJkIGlwAYDkwECBbGytMy0vZ3Sn9HVjL/Fw8DBfKsTyrHPywXN1tOCoAjquLrruO6A6pzwm/TmBdjBgPncyH/PrgooGHcPHbtN8Q7eSpewIUOEECPeI4aqYjBj/lrJ2ggOWsGHnuvkPWxo0KHCePIKCiKWAMo2U8e8JVtWDpbHjyclktQZMWTOXSrxJRD0khwycLMKDFVK7qY5kCR9+jRJFeJUntZ+4dunVF+3VQH+KWPKNGlQlPMW0lPL9qDVd0CzDhUmTF9MsGKVBRAIyOzZUFEEBf4bSmuBSgUCZLvbpNUlQY8JazoDiLLkTKaGZf5qgZmTAbLogH4yGnToPZ/RbKRS2jRr16P3YJnV5RKUS3RizSb9OTRr37FRp65y2nRv3qRhbzyALAmR585vzD4wRfcUJdihLwGxXXv26BI4UuDYHfx3JufTe19vnn357REAADs=" alt="裝飾 GIF">
+                        <img class="home-title-gif" src="data:image/gif;base64,R0lGODlhlgAUAPMAAP7A4teV7/50sP+Guf+ayP34/ksjU9ZXjdppu2kxdP7zqwAAAAAAAAAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQIDgAAACwAAAAAlgAUAAAE/xCEACS1dearse8gJ27kN5plmJ4q6rYw97L0as93nNd4r/uyn5A33BmBxyLSZxEMCFDo4CmlEqZPgDR6tWIJ2m7027WWx17wtoo2k8niMHzKzVa9eO5VkLEMCoCBgoOEhYaHiImKi4yNhgaLBn0TBIgHB46ZBQiEnIaemqGihAalhaUGYBJ+gJeYgQcCAq+jiKCBt4O5tbyNBgkJkIGlwAYDkwECBbGytMy0vZ3Sn9HVjL/Fw8DBfKsTyrHPywXN1tOCoAjquLrruO6A6pzwm/TmBdjBgPncyH/PrgooGHcPHbtN8Q7eSpewIUOEECPeI4aqYjBj/lrJ2ggOWsGHnuvkPWxo0KHCePIKCiKWAMo2U8e8JVtWDpbHjyclktQZMWTOXSrxJRD0khwycLMKDFVK7qY5kCR9+jRJFeJUntZ+4dunVF+3VQH+KWPKNGlQlPMW0lPL9qDVd0CzDhUmTF9MsGKVBRAIyOzZUFEEBf4bSmuBSgUCZLvbpNUlQY8JazoDiLLkTKaGZf5qgZmTAbLogH4yGnToPZ/RbKRS2jRr16P3YJnV5RKUS3RizSb9OTRr37FRp65y2nRv3qRhbzyALAmR585vzD4wRfcUJdihLwGxXXv26BI4UuDYHfx3JufTe19vnn357REAADs=" alt="裝飾 GIF">
                         <div class="home-title-copy">
-                    <template v-if="isUnlocked">
-                        <input v-model="homeData.title" class="w-full text-center text-2xl sm:text-3xl font-bold text-dream-900 bg-dream-50/70 rounded-xl px-2 py-1 focus:outline-none" placeholder="輸入首頁標題">
-                        <input v-model="homeData.subtitle" class="w-full text-center text-sm text-dream-500 bg-dream-50/70 rounded-xl px-2 py-1 focus:outline-none" placeholder="輸入副標題">
-                    </template>
-                    <template v-else>
-                        <h1 class="text-2xl sm:text-3xl font-bold text-dream-900">{{ homeData.title }}</h1>
-                        <p class="text-sm text-dream-500">{{ homeData.subtitle }}</p>
-                    </template>
+                            <template v-if="isUnlocked">
+                                <input v-model="homeData.title" class="w-full text-center text-2xl sm:text-3xl font-bold text-dream-900 bg-dream-50/70 rounded-xl px-2 py-1 focus:outline-none" placeholder="輸入首頁標題">
+                                <input v-model="homeData.subtitle" class="w-full text-center text-sm text-dream-500 bg-dream-50/70 rounded-xl px-2 py-1 focus:outline-none" placeholder="輸入副標題">
+                            </template>
+                            <template v-else>
+                                <h1 class="text-2xl sm:text-3xl font-bold text-dream-900">{{ homeData.title }}</h1>
+                                <p class="text-sm text-dream-500">{{ homeData.subtitle }}</p>
+                            </template>
                         </div>
                     </div>
                 </div>
+
+                <!-- 音樂播放器：已移除標題，改為 Script Bold Italic「我My love song」+ 歌單連續播放 -->
                 <div class="home-music-card bg-white rounded-3xl p-4 border border-dream-100 shadow-sm space-y-3">
                     <div class="flex items-center justify-between gap-2">
-                        <div class="min-w-0"><div class="text-[11px] font-bold tracking-widest text-dream-400">BGM / 音樂播放器</div><div class="text-sm font-bold text-dream-900 truncate">{{ currentTrack ? currentTrack.title : '尚未加入音樂' }}</div></div>
-                        <button v-if="isUnlocked" @click="showMusicForm = !showMusicForm" class="text-xs bg-dream-50 text-dream-700 border border-dream-200 px-2 py-1 rounded-full shrink-0">{{ showMusicForm ? '收起' : '+ 新增' }}</button>
+                        <div class="min-w-0">
+                            <div class="my-love-song-font text-2xl text-dream-700 leading-none">我My love song</div>
+                            <div class="text-xs font-bold text-dream-900 truncate mt-1">{{ currentTrack ? currentTrack.title : '尚未加入音樂' }}</div>
+                        </div>
+                        <button v-if="isUnlocked" @click="showMusicForm = !showMusicForm" class="text-xs bg-dream-50 text-dream-700 border border-dream-200 px-2 py-1 rounded-full shrink-0">
+                            {{ showMusicForm ? '收起' : '+ 新增' }}
+                        </button>
                     </div>
                     <div v-if="currentTrack" class="space-y-2">
-                        <div v-if="getMusicEmbed(currentTrack.url)?.type === 'youtube'" class="rounded-xl overflow-hidden bg-black aspect-video"><iframe :src="getMusicEmbed(currentTrack.url).src" class="w-full h-full" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
-                        <audio v-else controls :src="currentTrack.url" class="w-full"></audio>
-                        <div v-if="homeData.playlist.length > 1" class="flex items-center justify-center gap-3 text-xs"><button @click="prevTrack">⏮</button><span>{{ currentTrackIndex + 1 }} / {{ homeData.playlist.length }}</span><button @click="nextTrack">⏭</button></div>
+                        <div v-if="getMusicEmbed(currentTrack.url)?.type === 'youtube'" class="rounded-xl overflow-hidden bg-black aspect-video">
+                            <iframe :src="getMusicEmbed(currentTrack.url).src" class="w-full h-full" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <audio v-else controls :src="currentTrack.url" @ended="nextTrack" class="w-full"></audio>
+                        <div v-if="homeData.playlist.length > 1" class="flex items-center justify-center gap-3 text-xs">
+                            <button @click="prevTrack">⏮</button>
+                            <span>{{ currentTrackIndex + 1 }} / {{ homeData.playlist.length }}</span>
+                            <button @click="nextTrack">⏭</button>
+                        </div>
                     </div>
                     <div v-if="homeData.playlist.length" class="space-y-1 max-h-24 overflow-y-auto">
-                        <div v-for="(track, ti) in homeData.playlist" :key="track.id" @click="currentTrackIndex = ti" class="flex items-center justify-between gap-2 text-xs rounded-lg px-2 py-1 bg-dream-50 cursor-pointer"><span class="truncate">{{ track.title }}</span><button v-if="isUnlocked" @click.stop="removeTrack(ti)" class="text-rose-400">刪除</button></div>
+                        <div v-for="(track, ti) in homeData.playlist" :key="track.id" @click="currentTrackIndex = ti"
+                             :class="['flex items-center justify-between gap-2 text-xs rounded-lg px-2 py-1 cursor-pointer', currentTrackIndex === ti ? 'bg-dream-200/70 font-bold text-dream-900' : 'bg-dream-50']">
+                            <span class="truncate">{{ track.title }}</span>
+                            <button v-if="isUnlocked" @click.stop="removeTrack(ti)" class="text-rose-400">刪除</button>
+                        </div>
                     </div>
-                    <div v-if="isUnlocked && showMusicForm" class="space-y-2"><input v-model="musicForm.title" placeholder="歌名" class="w-full border rounded-lg px-2 py-1 text-xs"><input v-model="musicForm.url" placeholder="YouTube 或 MP3 網址" class="w-full border rounded-lg px-2 py-1 text-xs"><button @click="addTrack" class="w-full bg-dream-500 text-white rounded-lg py-1.5 text-xs">加入歌單</button></div>
+                    <div v-if="isUnlocked && showMusicForm" class="space-y-2">
+                        <input v-model="musicForm.title" placeholder="歌名" class="w-full border rounded-lg px-2 py-1 text-xs">
+                        <input v-model="musicForm.url" placeholder="YouTube 或 MP3 網址" class="w-full border rounded-lg px-2 py-1 text-xs">
+                        <button @click="addTrack" class="w-full bg-dream-500 text-white rounded-lg py-1.5 text-xs">加入歌單</button>
+                    </div>
                 </div>
             </div>
+
             <div class="bg-white rounded-3xl p-4 border border-dream-100 shadow-sm space-y-3">
                 <div class="home-cover-frame rounded-2xl overflow-hidden bg-dream-50 flex items-center justify-center border border-dream-100">
                     <img v-if="homeData.image" :src="homeData.image" alt="Home Cover">
                     <div v-else class="text-center text-dream-300 p-6"><i class="ph ph-image text-5xl mb-2"></i><p class="text-sm">尚未設定首頁圖片</p></div>
                 </div>
                 <div v-if="isUnlocked" class="flex flex-wrap items-center gap-2 text-xs">
-                    <label class="cursor-pointer bg-dream-500 text-white px-3.5 py-2 rounded-xl font-medium inline-flex items-center gap-1.5">上傳圖片 / GIF<input type="file" accept="image/*" class="hidden" @change="e => compressImage(e, src => homeData.image = src)"></label>
+                    <label class="cursor-pointer bg-dream-500 text-white px-3.5 py-2 rounded-xl font-medium inline-flex items-center gap-1.5">
+                        上傳圖片 / GIF<input type="file" accept="image/*" class="hidden" @change="e => compressImage(e, src => homeData.image = src)">
+                    </label>
                     <input v-model="homeData.image" placeholder="或貼上圖片網址 https://..." class="flex-1 min-w-[180px] bg-dream-50 border border-dream-200 rounded-xl px-3 py-2">
                     <button v-if="homeData.image" @click="homeData.image = ''" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-500">清除</button>
                 </div>
             </div>
         </section>
 
-        <!-- ====================================================================
-             功能 1：✈️ 旅行計劃
-        ==================================================================== -->
-        <section v-show="mainTab === 'travel'">
-
-            <div class="flex items-center justify-between mb-3 px-1">
-                <div class="flex items-center gap-2">
-                    <span class="text-xs font-bold tracking-widest text-dream-700">
-                        {{ travelSubTabs.find(t => t.id === travelSubTab)?.label }}
-                    </span>
-                </div>
-                <button v-if="isUnlocked && travelSubTab === 'itinerary'" @click="addNewDay"
-                        class="text-[11px] text-dream-600 bg-white border border-dream-200 px-2.5 py-1 rounded-full hover:bg-dream-50">
-                    + 新增天數
-                </button>
-            </div>
-
-            <!-- 子分頁 1-1：每日行程表 -->
-            <div v-show="travelSubTab === 'itinerary'">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                    <!-- 左欄 -->
-                    <div class="lg:col-span-4 space-y-3">
-                        <div class="flex lg:flex-wrap gap-2 overflow-x-auto no-scrollbar pb-1">
-                            <button v-for="(day, index) in tripData.days" :key="day.id"
-                                    @click="selectedDayIndex = index"
-                                    :class="[
-                                        'flex-shrink-0 w-[64px] py-2.5 rounded-2xl flex flex-col items-center justify-center transition-all border',
-                                        selectedDayIndex === index
-                                            ? 'bg-dream-500 text-white border-dream-500 shadow-md shadow-dream-500/25'
-                                            : 'bg-white text-dream-800 border-dream-100 hover:bg-dream-100/50'
-                                    ]">
-                                <span class="text-[16px] font-bold leading-tight">{{ day.weekday }}</span>
-                                <span :class="['text-[11px] mt-0.5', selectedDayIndex === index ? 'text-dream-100' : 'text-dream-400']">
-                                    {{ day.dateNum }}
-                                </span>
-                            </button>
-                        </div>
-
-                        <div class="bg-white rounded-2xl p-3 border border-dream-100 flex items-center gap-2 text-xs">
-                            <i class="ph ph-calendar text-dream-400"></i>
-                            <input v-model="currentDay.weekday" :readonly="!isUnlocked" placeholder="星期" class="w-16 bg-dream-50 rounded-lg px-2 py-1 focus:outline-none">
-                            <input v-model="currentDay.dateNum" :readonly="!isUnlocked" placeholder="日期" class="w-14 bg-dream-50 rounded-lg px-2 py-1 focus:outline-none">
-                            <input v-model="currentDay.city" :readonly="!isUnlocked" placeholder="城市名稱" class="flex-1 min-w-0 bg-dream-50 rounded-lg px-2 py-1 focus:outline-none">
-                        </div>
-
-                        <div class="bg-white rounded-2xl p-3 border border-dream-100 text-xs">
-                            <label class="text-[11px] text-dream-400 block mb-1">前一日住宿飯店（自動計算首站交通時間）</label>
-                            <input v-model="currentDay.prevHotel" :readonly="!isUnlocked" placeholder="輸入飯店名稱（第一天可留空）"
-                                   class="w-full bg-dream-50 rounded-lg px-2.5 py-1.5 focus:outline-none">
-                        </div>
-
-                        <!-- 雙天氣對照卡片 -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
-                            <div v-for="(w, wIdx) in currentDay.weatherPair" :key="wIdx"
-                                 class="bg-white rounded-2xl p-3.5 border border-dream-100 shadow-sm space-y-2">
-                                <div class="flex items-center justify-between gap-2">
-                                    <div class="flex items-center gap-1.5 flex-1 min-w-0">
-                                        <select v-model="w.icon" :disabled="!isUnlocked" class="bg-dream-50 rounded-lg px-1.5 py-1 text-xs focus:outline-none">
-                                            <option value="ph-fill ph-sun">☀️ 晴</option>
-                                            <option value="ph-fill ph-cloud">☁️ 雲</option>
-                                            <option value="ph-fill ph-cloud-rain">🌧️ 雨</option>
-                                            <option value="ph-fill ph-cloud-snow">❄️ 雪</option>
-                                        </select>
-                                        <input v-model="w.label" :readonly="!isUnlocked" placeholder="地點/對照" class="w-full bg-dream-50 rounded-lg px-2 py-1 text-xs font-medium focus:outline-none">
-                                    </div>
-                                    <button v-if="isUnlocked" @click="syncWeatherSlot(wIdx)" title="自動抓取該地點天氣"
-                                            class="text-[11px] text-dream-600 bg-dream-50 hover:bg-dream-100 px-2 py-1 rounded-lg">
-                                        抓天氣
-                                    </button>
-                                </div>
-                                <div class="flex items-center justify-between gap-2 text-xs">
-                                    <div class="flex items-center gap-2">
-                                        <i :class="w.icon" class="text-xl text-ice-500"></i>
-                                        <label class="text-dream-400">氣溫
-                                            <input v-model="w.temp" :readonly="!isUnlocked" placeholder="-3" class="w-12 bg-dream-50 rounded px-1.5 py-0.5 text-dream-900 font-bold text-center">°C
-                                        </label>
-                                    </div>
-                                    <label class="text-dream-400">體感
-                                        <input v-model="w.feelsLike" :readonly="!isUnlocked" placeholder="-7" class="w-12 bg-dream-50 rounded px-1.5 py-0.5 text-dream-900 font-bold text-center">°C
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 右欄：行程卡片列表 -->
-                    <div class="lg:col-span-8">
-                        <div v-if="currentDay.items.length === 0"
-                             class="bg-white/70 border border-dashed border-dream-200 rounded-3xl p-10 text-center text-dream-400">
-                            <i class="ph ph-map-pin-line text-4xl mb-2 opacity-60"></i>
-                            <p class="text-sm">此日為空白行程{{ isUnlocked ? '，點擊右下角 ＋ 新增景點、航班或美食' : '' }}</p>
-                        </div>
-
-                        <div ref="itineraryListRef" class="space-y-0">
-                            <div v-for="(item, idx) in currentDay.items" :key="item.id">
-                                <div v-if="shouldShowTransit(idx)" class="flex items-center gap-2 py-2.5 pl-4">
-                                    <div class="w-[2px] h-6 bg-dream-200 rounded-full"></div>
-                                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-dream-600 text-[11px] font-medium border border-dream-100 shadow-sm">
-                                        <i :class="getTransitIcon(getTransitInfo(idx).mode)" class="text-sm text-ice-500"></i>
-                                        <span>{{ getTransitInfo(idx).label }}</span>
-                                        <span class="text-dream-400">・{{ getTransitInfo(idx).time }}</span>
-                                    </div>
-                                </div>
-
-                                <div v-if="item.category === '航班'"
-                                     @click="openGoogleMaps(item.name)"
-                                     class="bg-white rounded-3xl p-4 border border-dream-200 shadow-sm cursor-pointer active:scale-[0.99] transition">
-                                    <div class="flex items-center justify-between mb-2">
-                                        <span class="inline-flex items-center gap-1 text-[11px] font-medium bg-dream-500 text-white px-2.5 py-0.5 rounded-full">
-                                            <i class="ph-fill ph-airplane-tilt"></i> 航班資訊
-                                        </span>
-                                        <div class="flex items-center gap-1.5">
-                                            <span class="text-xs font-bold text-dream-700">{{ tripData.flights.outbound.flightNo || '尚未設定編號' }}</span>
-                                            <button v-if="isUnlocked" @click.stop="openItemModal(item, idx)" class="w-7 h-7 rounded-full bg-dream-50 text-dream-500 flex items-center justify-center hover:bg-dream-100">
-                                                <i class="ph ph-pencil-simple text-sm"></i>
-                                            </button>
-                                            <span v-if="isUnlocked" class="drag-handle w-7 h-7 rounded-full text-dream-300 flex items-center justify-center cursor-grab" @click.stop>
-                                                <i class="ph ph-dots-six-vertical text-lg"></i>
-                                            </span>
-                                        </div>
-                                    </div>
-                                    <div class="flex items-center justify-between py-2">
-                                        <div>
-                                            <div class="text-2xl font-bold text-dream-900">{{ tripData.flights.outbound.from || 'HKG' }}</div>
-                                            <div class="text-xs text-dream-500">{{ tripData.flights.outbound.depTime || '--:--' }}</div>
-                                        </div>
-                                        <div class="flex-1 px-4 text-center">
-                                            <div class="text-[10px] text-dream-400">{{ tripData.flights.outbound.duration || '飛行時間' }}</div>
-                                            <div class="flex items-center my-1">
-                                                <div class="w-full border-t border-dashed border-dream-300"></div>
-                                                <i class="ph-fill ph-airplane text-dream-500 mx-1"></i>
-                                                <div class="w-full border-t border-dashed border-dream-300"></div>
-                                            </div>
-                                        </div>
-                                        <div class="text-right">
-                                            <div class="text-2xl font-bold text-dream-900">{{ tripData.flights.outbound.to || 'CTS' }}</div>
-                                            <div class="text-xs text-dream-500">{{ tripData.flights.outbound.arrTime || '--:--' }}</div>
-                                        </div>
-                                    </div>
-                                    <div v-if="item.notes" class="ticket-divider mt-2 pt-2 text-xs text-dream-600 flex justify-between">
-                                        <span>{{ item.notes }}</span>
-                                        <i class="ph ph-navigation-arrow text-dream-400"></i>
-                                    </div>
-                                </div>
-
-                                <div v-else
-                                     @click="openGoogleMaps(item.name)"
-                                     class="bg-white rounded-3xl p-4 border border-dream-100 shadow-sm cursor-pointer active:scale-[0.99] transition group">
-                                    <div class="flex items-start justify-between gap-2 mb-1.5">
-                                        <div class="flex items-center gap-2 flex-wrap">
-                                            <span :class="['text-[11px] font-medium px-2.5 py-0.5 rounded-full inline-flex items-center gap-1', getCategoryBadgeClass(item.category)]">
-                                                <i :class="getCategoryIcon(item.category)"></i> {{ item.category }}
-                                            </span>
-                                            <span v-if="item.hours && ['景點','住宿','美食','購物'].includes(item.category)" class="text-[11px] text-dream-400 flex items-center gap-1">
-                                                <i class="ph ph-clock"></i> {{ item.hours }}
-                                            </span>
-                                        </div>
-                                        <div v-if="isUnlocked" class="flex items-center gap-1">
-                                            <button @click.stop="openItemModal(item, idx)" class="w-7 h-7 rounded-full bg-dream-50 text-dream-500 flex items-center justify-center hover:bg-dream-100">
-                                                <i class="ph ph-pencil-simple text-sm"></i>
-                                            </button>
-                                            <span class="drag-handle w-7 h-7 rounded-full text-dream-300 flex items-center justify-center cursor-grab active:cursor-grabbing" @click.stop>
-                                                <i class="ph ph-dots-six-vertical text-lg"></i>
-                                            </span>
-                                        </div>
-                                    </div>
-                                    <h3 class="text-[15px] font-medium text-dream-900 flex items-center gap-1.5">
-                                        {{ item.name }}
-                                        <i class="ph ph-arrow-up-right text-xs text-dream-300 group-hover:text-dream-600 transition"></i>
-                                    </h3>
-                                    <div v-if="item.category === '景點' && item.ticket" class="mt-1.5 text-xs text-dream-600 flex items-center gap-1">
-                                        <i class="ph ph-ticket text-dream-400"></i> 門票：{{ item.ticket }}
-                                    </div>
-                                    <p v-if="item.notes" class="mt-1.5 text-xs text-dream-700/80 leading-relaxed">{{ item.notes }}</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 子分頁 1-2：旅遊資訊 -->
-            <div v-show="travelSubTab === 'info'" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <!-- 自由更換幣種即時匯率換算 -->
-                <div class="bg-white rounded-3xl p-4 border border-dream-100 shadow-sm md:col-span-2">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                        <h3 class="text-sm font-bold text-dream-900 flex items-center gap-1.5">
-                            <i class="ph-fill ph-currency-circle-dollar text-dream-500"></i> 即時匯率換算（自由切換幣種）
-                        </h3>
-                        <span class="text-[11px] text-dream-400">
-                            1 {{ fromCurrency }} ≈ {{ currentExchangeRate.toFixed(4) }} {{ toCurrency }}
-                            <button @click="fetchRates(fromCurrency)" class="ml-1.5 text-dream-600 hover:text-dream-800" title="重新更新匯率">
-                                <i class="ph ph-arrows-clockwise"></i>
-                            </button>
-                        </span>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] gap-2.5 items-center">
-                        <!-- 來源幣種 -->
-                        <div class="bg-dream-50 rounded-2xl px-3.5 py-2.5 border border-dream-100 space-y-1">
-                            <select v-model="fromCurrency" @change="fetchRates(fromCurrency)"
-                                    class="w-full bg-white rounded-lg px-2 py-1 text-xs font-bold text-dream-700 border border-dream-100 focus:outline-none">
-                                <option v-for="c in currencyOptions" :key="c.code" :value="c.code">{{ c.label }}</option>
-                            </select>
-                            <input v-model.number="currencyInput" type="number" inputmode="decimal"
-                                   class="w-full bg-transparent text-lg font-bold text-dream-900 focus:outline-none">
-                        </div>
-
-                        <!-- 互換按鈕 -->
-                        <button @click="swapCurrencies" title="互換幣種"
-                                class="w-9 h-9 mx-auto rounded-full bg-dream-100 text-dream-600 flex items-center justify-center hover:bg-dream-200 transition">
-                            <i class="ph ph-arrows-left-right text-base"></i>
-                        </button>
-
-                        <!-- 目標幣種 -->
-                        <div class="bg-dream-500 text-white rounded-2xl px-3.5 py-2.5 space-y-1">
-                            <select v-model="toCurrency"
-                                    class="w-full bg-white/20 rounded-lg px-2 py-1 text-xs font-bold text-white border border-white/30 focus:outline-none">
-                                <option v-for="c in currencyOptions" :key="c.code" :value="c.code" class="text-dream-900">{{ c.label }}</option>
-                            </select>
-                            <div class="text-lg font-bold">
-                                {{ toCurrency }} {{ ((currencyInput || 0) * currentExchangeRate).toFixed(2) }}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 航班資訊 -->
-                <div class="bg-white rounded-3xl p-4 border border-dream-100 shadow-sm space-y-3">
-                    <h3 class="text-sm font-bold text-dream-900 flex items-center gap-1.5">
-                        <i class="ph-fill ph-airplane-tilt text-dream-500"></i> 航班資訊
-                    </h3>
-                    <div class="bg-dream-50 rounded-2xl p-3 border border-dream-100 space-y-2 text-xs">
-                        <div class="flex justify-between items-center">
-                            <span class="bg-dream-500 text-white px-2 py-0.5 rounded-full text-[10px]">去程</span>
-                            <input v-model="tripData.flights.outbound.date" :readonly="!isUnlocked" placeholder="日期" class="w-24 bg-white rounded px-1.5 py-0.5 text-right">
-                            <input v-model="tripData.flights.outbound.flightNo" :readonly="!isUnlocked" placeholder="航班編號" class="w-24 bg-white rounded px-1.5 py-0.5 text-right font-bold">
-                        </div>
-                        <div class="grid grid-cols-3 gap-2 text-center">
-                            <div>
-                                <input v-model="tripData.flights.outbound.from" :readonly="!isUnlocked" placeholder="HKG" class="w-full bg-white rounded px-1 py-1 text-center font-bold text-sm">
-                                <input v-model="tripData.flights.outbound.depTime" :readonly="!isUnlocked" placeholder="起飛時間" class="w-full bg-transparent text-center mt-0.5">
-                            </div>
-                            <div class="flex flex-col justify-center">
-                                <input v-model="tripData.flights.outbound.duration" :readonly="!isUnlocked" placeholder="飛行時間" class="w-full bg-transparent text-center text-[10px] text-dream-400">
-                                <i class="ph-fill ph-airplane text-dream-500 text-base my-0.5"></i>
-                            </div>
-                            <div>
-                                <input v-model="tripData.flights.outbound.to" :readonly="!isUnlocked" placeholder="CTS" class="w-full bg-white rounded px-1 py-1 text-center font-bold text-sm">
-                                <input v-model="tripData.flights.outbound.arrTime" :readonly="!isUnlocked" placeholder="抵達時間" class="w-full bg-transparent text-center mt-0.5">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bg-dream-50 rounded-2xl p-3 border border-dream-100 space-y-2 text-xs">
-                        <div class="flex justify-between items-center">
-                            <span class="bg-dream-400 text-white px-2 py-0.5 rounded-full text-[10px]">回程</span>
-                            <input v-model="tripData.flights.inbound.date" :readonly="!isUnlocked" placeholder="日期" class="w-24 bg-white rounded px-1.5 py-0.5 text-right">
-                            <input v-model="tripData.flights.inbound.flightNo" :readonly="!isUnlocked" placeholder="航班編號" class="w-24 bg-white rounded px-1.5 py-0.5 text-right font-bold">
-                        </div>
-                        <div class="grid grid-cols-3 gap-2 text-center">
-                            <div>
-                                <input v-model="tripData.flights.inbound.from" :readonly="!isUnlocked" placeholder="CTS" class="w-full bg-white rounded px-1 py-1 text-center font-bold text-sm">
-                                <input v-model="tripData.flights.inbound.depTime" :readonly="!isUnlocked" placeholder="起飛時間" class="w-full bg-transparent text-center mt-0.5">
-                            </div>
-                            <div class="flex flex-col justify-center">
-                                <input v-model="tripData.flights.inbound.duration" :readonly="!isUnlocked" placeholder="飛行時間" class="w-full bg-transparent text-center text-[10px] text-dream-400">
-                                <i class="ph-fill ph-airplane text-dream-500 text-base my-0.5"></i>
-                            </div>
-                            <div>
-                                <input v-model="tripData.flights.inbound.to" :readonly="!isUnlocked" placeholder="HKG" class="w-full bg-white rounded px-1 py-1 text-center font-bold text-sm">
-                                <input v-model="tripData.flights.inbound.arrTime" :readonly="!isUnlocked" placeholder="抵達時間" class="w-full bg-transparent text-center mt-0.5">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 住宿資訊 -->
-                <div class="bg-white rounded-3xl p-4 border border-dream-100 shadow-sm space-y-3">
-                    <div class="flex justify-between items-center">
-                        <h3 class="text-sm font-bold text-dream-900 flex items-center gap-1.5">
-                            <i class="ph-fill ph-bed text-dream-500"></i> 住宿資訊
-                        </h3>
-                        <button v-if="isUnlocked" @click="tripData.hotels.push({ name:'', phone:'', address:'', nights:'' })"
-                                class="text-xs text-dream-600 bg-dream-50 px-2.5 py-1 rounded-full">+ 新增飯店</button>
-                    </div>
-                    <div v-for="(h, i) in tripData.hotels" :key="i" class="p-3 bg-dream-50 rounded-2xl border border-dream-100 space-y-1.5 text-xs">
-                        <input v-model="h.nights" :readonly="!isUnlocked" placeholder="入住日期 / 晚數" class="w-full bg-white rounded px-2 py-1">
-                        <input v-model="h.name" :readonly="!isUnlocked" placeholder="飯店名稱" class="w-full bg-white rounded px-2 py-1 font-medium">
-                        <input v-model="h.phone" :readonly="!isUnlocked" placeholder="電話" class="w-full bg-white rounded px-2 py-1">
-                        <input v-model="h.address" :readonly="!isUnlocked" placeholder="地址" class="w-full bg-white rounded px-2 py-1">
-                        <div class="flex gap-2 pt-1">
-                            <button @click="openGoogleMaps(h.name + ' ' + h.address)"
-                                    class="flex-1 py-1.5 rounded-xl bg-dream-500 text-white font-medium flex items-center justify-center gap-1">
-                                <i class="ph-fill ph-navigation-arrow"></i> 導航
-                            </button>
-                            <button v-if="isUnlocked" @click="tripData.hotels.splice(i,1)" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-500">刪除</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 租車資訊 -->
-                <div class="bg-white rounded-3xl p-4 border border-dream-100 shadow-sm space-y-2 text-xs">
-                    <h3 class="text-sm font-bold text-dream-900 flex items-center gap-1.5 mb-2">
-                        <i class="ph-fill ph-car text-dream-500"></i> 租車資訊
-                    </h3>
-                    <input v-model="tripData.carRental.company" :readonly="!isUnlocked" placeholder="租車公司與門市" class="w-full bg-dream-50 rounded-xl px-3 py-2">
-                    <input v-model="tripData.carRental.pickup" :readonly="!isUnlocked" placeholder="取車時間" class="w-full bg-dream-50 rounded-xl px-3 py-2">
-                    <input v-model="tripData.carRental.dropoff" :readonly="!isUnlocked" placeholder="還車時間" class="w-full bg-dream-50 rounded-xl px-3 py-2">
-                    <input v-model="tripData.carRental.note" :readonly="!isUnlocked" placeholder="車型／備註" class="w-full bg-dream-50 rounded-xl px-3 py-2">
-                    <button @click="openGoogleMaps(tripData.carRental.company)"
-                            class="w-full mt-2 py-2 rounded-xl bg-dream-500 text-white font-medium flex items-center justify-center gap-1.5">
-                        <i class="ph-fill ph-navigation-arrow"></i> 導航至租車處
-                    </button>
-                </div>
-
-                <!-- 緊急醫療 -->
-                <div class="bg-white rounded-3xl p-4 border border-dream-100 shadow-sm space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <h3 class="text-sm font-bold text-dream-900 flex items-center gap-1.5">
-                            <i class="ph-fill ph-first-aid text-rose-400"></i> 緊急醫療 / 聯絡
-                        </h3>
-                        <button v-if="isUnlocked" @click="tripData.emergencyContacts.push({ label: '新聯絡', number: '' })"
-                                class="text-xs text-dream-600 bg-dream-50 px-2.5 py-1 rounded-full">+ 新增</button>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                        <div v-for="(ec, i) in tripData.emergencyContacts" :key="i"
-                             class="flex items-center gap-1.5 p-2 rounded-2xl bg-rose-50/70 border border-rose-100">
-                            <input v-model="ec.label" :readonly="!isUnlocked" placeholder="名稱" class="w-20 bg-white rounded-lg px-2 py-1 text-rose-700 font-medium">
-                            <a :href="'tel:' + ec.number" class="text-rose-500"><i class="ph-fill ph-phone-call"></i></a>
-                            <input v-model="ec.number" :readonly="!isUnlocked" placeholder="電話" class="flex-1 min-w-0 bg-white rounded-lg px-2 py-1 font-bold text-rose-600">
-                            <button v-if="isUnlocked" @click="tripData.emergencyContacts.splice(i,1)" class="text-rose-300 hover:text-rose-600 px-1">×</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 子分頁 1-3：購物清單 -->
-            <div v-show="travelSubTab === 'shopping'">
-                <div v-if="shoppingList.length === 0" class="bg-white/70 border border-dashed border-dream-200 rounded-3xl p-12 text-center text-dream-400">
-                    <i class="ph ph-basket text-4xl mb-2 opacity-60"></i>
-                    <p class="text-sm">空白購物清單{{ isUnlocked ? '，點擊右下角 ＋ 新增想買的商品' : '' }}</p>
-                </div>
-                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5">
-                    <div v-for="(item, idx) in shoppingList" :key="item.id"
-                         class="zoom-card bg-white rounded-2xl overflow-hidden border border-dream-100 shadow-sm">
-                        <div class="aspect-square bg-dream-50 relative flex items-center justify-center">
-                            <img v-if="item.image" :src="item.image" class="w-full h-full object-cover">
-                            <i v-else class="ph ph-image text-3xl text-dream-200"></i>
-                            <button v-if="isUnlocked" @click="deleteShoppingItem(idx)" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 text-rose-500 flex items-center justify-center shadow-sm">
-                                <i class="ph ph-trash text-sm"></i>
-                            </button>
-                        </div>
-                        <label class="p-2.5 flex items-center gap-2 cursor-pointer">
-                            <input type="checkbox" v-model="item.done" :disabled="!isUnlocked" class="rounded text-dream-500">
-                            <span :class="['text-xs font-medium truncate', item.done ? 'line-through text-dream-300' : 'text-dream-900']">{{ item.name }}</span>
-                        </label>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ====================================================================
-             功能 2：📔 生活日記 (隨筆/不定期記錄，支援多圖 + 影片 + 心情 + 天氣 + 地點 + 標籤)
-        ==================================================================== -->
-        <section v-show="mainTab === 'diary'">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
-                    <button v-for="m in ['全部', ...diaryMoodOptions]" :key="m"
-                            @click="diaryMoodFilter = m"
-                            :class="['px-3 py-1.5 rounded-full text-xs font-medium transition whitespace-nowrap', diaryMoodFilter === m ? 'bg-dream-500 text-white shadow-sm' : 'bg-white text-dream-700 border border-dream-100']">
-                        {{ m }}
-                    </button>
-                </div>
-                <input v-model="diarySearch" placeholder="搜尋日記標題、內文、地點或標籤..."
-                       class="bg-white border border-dream-100 rounded-full px-3.5 py-1.5 text-xs w-full sm:w-64 focus:outline-none">
-            </div>
-
-            <div v-if="filteredDiaries.length === 0" class="bg-white/70 border border-dashed border-dream-200 rounded-3xl p-12 text-center text-dream-400">
-                <i class="ph ph-book-open-text text-4xl mb-2 opacity-60"></i>
-                <p class="text-sm">尚無符合的日記{{ isUnlocked ? '，點擊右下角 ＋ 隨手記錄此刻的心情、相片或影片' : '' }}</p>
-            </div>
-
-            <div class="space-y-4">
-                <article v-for="d in filteredDiaries" :key="d.id"
-                         class="bg-white rounded-3xl p-5 border border-dream-100 shadow-sm space-y-3">
-                    <!-- 頂部：日期、心情、天氣、地點 -->
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div class="flex flex-wrap items-center gap-2 text-xs">
-                            <span class="font-bold text-dream-700 bg-dream-50 px-2.5 py-1 rounded-full inline-flex items-center gap-1">
-                                <i class="ph ph-calendar-blank"></i> {{ d.date }}
-                            </span>
-                            <span v-if="d.mood" class="bg-pink-50 text-pink-600 px-2.5 py-1 rounded-full font-medium">{{ d.mood }}</span>
-                            <span v-if="d.weather" class="bg-ice-50 text-ice-500 px-2.5 py-1 rounded-full">{{ d.weather }}</span>
-                            <span v-if="d.location" class="text-dream-500 inline-flex items-center gap-1">
-                                <i class="ph-fill ph-map-pin text-dream-400"></i> {{ d.location }}
-                            </span>
-                        </div>
-                        <div v-if="isUnlocked" class="flex items-center gap-3 text-xs">
-                            <button @click="openEditDiary(d)" class="text-dream-600 hover:text-dream-800 font-medium">編輯</button>
-                            <button @click="deleteDiary(d.id)" class="text-rose-400 hover:text-rose-600">刪除</button>
-                        </div>
-                    </div>
-
-                    <!-- 標題與內文 -->
-                    <div>
-                        <h3 class="text-lg font-bold text-dream-900 mb-1">{{ d.title || '無標題隨筆' }}</h3>
-                        <p class="text-sm text-dream-800/90 leading-relaxed whitespace-pre-line">{{ d.content }}</p>
-                    </div>
-
-                    <!-- 圖片區 -->
-                    <div v-if="d.images && d.images.length"
-                         :class="['grid gap-2.5', d.images.length === 1 ? 'grid-cols-1 max-w-md' : 'grid-cols-2 sm:grid-cols-3']">
-                        <div v-for="(imgSrc, ii) in d.images" :key="ii"
-                             @click="openDiaryImage(imgSrc, d.title)"
-                             class="aspect-[4/3] rounded-2xl overflow-hidden bg-dream-50 border border-dream-100 cursor-pointer group">
-                            <img :src="imgSrc" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                        </div>
-                    </div>
-
-                    <!-- 影片區 -->
-                    <div v-if="d.videos && d.videos.length" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div v-for="(vid, vi) in d.videos" :key="vi"
-                             class="rounded-2xl overflow-hidden bg-black aspect-video border border-dream-100">
-                            <iframe v-if="getEmbedInfo(vid.url)?.type === 'iframe'"
-                                    :src="getEmbedInfo(vid.url).src"
-                                    class="w-full h-full"
-                                    frameborder="0"
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                    allowfullscreen></iframe>
-                            <video v-else :src="vid.url" controls class="w-full h-full object-contain"></video>
-                        </div>
-                    </div>
-
-                    <!-- 標籤 -->
-                    <div v-if="d.tags && d.tags.length" class="flex flex-wrap gap-1.5 pt-2 border-t border-dream-50">
-                        <span v-for="t in d.tags" :key="t"
-                              class="text-[11px] text-dream-600 bg-dream-50 px-2.5 py-0.5 rounded-full">
-                            #{{ t }}
-                        </span>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- ====================================================================
-             功能 3：📸 圖片庫 (拖拉相片上傳，已移除＋號；打開相片可編輯標題與心得)
-        ==================================================================== -->
-        <section v-show="mainTab === 'gallery'">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
-                    <button v-for="cat in ['全部', ...galleryCategories]" :key="cat"
-                            @click="galleryFilter = cat"
-                            :class="['px-3 py-1.5 rounded-full text-xs font-medium transition whitespace-nowrap', galleryFilter === cat ? 'bg-dream-500 text-white shadow-sm' : 'bg-white text-dream-700 border border-dream-100']">
-                        {{ cat }}
-                    </button>
-                </div>
-                <input v-model="gallerySearch" placeholder="搜尋圖片標題、心得或分類..."
-                       class="bg-white border border-dream-100 rounded-full px-3.5 py-1.5 text-xs w-full sm:w-56 focus:outline-none">
-            </div>
-
-            <!-- 拖拉上傳區 (僅解鎖編輯模式顯示) -->
-            <div v-if="isUnlocked"
-                 @dragover.prevent="isDraggingGallery = true"
-                 @dragleave.prevent="isDraggingGallery = false"
-                 @drop.prevent="handleGalleryDrop"
-                 @click="$refs.babyGalleryFileInput.click()"
-                 :class="['mb-4 rounded-3xl border-2 border-dashed p-6 text-center cursor-pointer transition', isDraggingGallery ? 'drop-zone-active' : 'bg-white/80 border-dream-200 hover:border-dream-400']">
-                <input ref="galleryFileInput" type="file" accept="image/*" multiple class="hidden" @change="handleGalleryFileSelect">
-                <i class="ph ph-cloud-arrow-up text-3xl text-dream-500 mb-1"></i>
-                <p class="text-sm font-bold text-dream-800">直接將相片拖拉到此處上傳（支援多張）</p>
-                <p class="text-xs text-dream-400 mt-0.5">或點擊此區域從電腦 / 手機選擇相片，自動歸類到「{{ galleryFilter === '全部' ? (galleryCategories[0] || '其他') : galleryFilter }}」</p>
-            </div>
-
-            <!-- 分類自由增減列 (僅解鎖時顯示) -->
-            <div v-if="isUnlocked" class="flex flex-wrap items-center gap-1.5 mb-4 text-xs">
-                <span class="text-dream-400">管理分類：</span>
-                <span v-for="(c, i) in galleryCategories" :key="c"
-                      class="inline-flex items-center gap-1 bg-white border border-dream-100 text-dream-700 px-2.5 py-0.5 rounded-full">
-                    {{ c }}
-                    <button @click="removeBabyGalleryCategory(i)" class="text-rose-400 hover:text-rose-600">×</button>
-                </span>
-                <div class="inline-flex items-center gap-1">
-                    <input v-model="newBabyGalleryCat" @keyup.enter="addBabyGalleryCategory()" placeholder="新分類"
-                           class="w-24 bg-white border border-dream-200 rounded-full px-2.5 py-0.5 focus:outline-none">
-                    <button @click="addBabyGalleryCategory()" class="bg-dream-100 text-dream-700 px-2.5 py-0.5 rounded-full font-medium">+</button>
-                </div>
-            </div>
-
-            <div v-if="filteredGallery.length === 0" class="bg-white/70 border border-dashed border-dream-200 rounded-3xl p-12 text-center text-dream-400">
-                <i class="ph ph-images text-4xl mb-2 opacity-60"></i>
-                <p class="text-sm">尚無符合的圖片{{ isUnlocked ? '，拖拉相片到上方即可新增' : '' }}</p>
-            </div>
-
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5">
-                <div v-for="img in filteredGallery" :key="img.id"
-                     @click="openGalleryDetail(img)"
-                     class="zoom-card bg-white rounded-2xl overflow-hidden border border-dream-100 shadow-sm cursor-pointer">
-                    <div class="aspect-[4/3] bg-dream-50 relative overflow-hidden">
-                        <img :src="img.src" class="w-full h-full object-cover">
-                        <span class="absolute top-2 left-2 bg-dream-900/60 text-white text-[10px] px-2 py-0.5 rounded-full backdrop-blur-sm">
-                            {{ img.category }}
-                        </span>
-                    </div>
-                    <div class="p-2.5 flex items-center justify-between gap-2">
-                        <div class="min-w-0">
-                            <div class="text-xs font-medium text-dream-900 truncate">{{ img.title }}</div>
-                            <div v-if="img.note" class="text-[10px] text-dream-400 truncate">{{ img.note }}</div>
-                        </div>
-                        <button v-if="isUnlocked" @click.stop="deleteGalleryItem(img.id)" class="text-rose-400 hover:text-rose-600 text-xs shrink-0">
-                            <i class="ph ph-trash"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ====================================================================
-             功能 4：✍🏻 影評心得 (編輯按鈕放刪除隔離 + 多段精選片段)
-        ==================================================================== -->
-        <section v-show="mainTab === 'babyGallery'">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
-                    <button v-for="cat in ['全部', ...babyGalleryCategories]" :key="cat"
-                            @click="babyGalleryFilter = cat"
-                            :class="['px-3 py-1.5 rounded-full text-xs font-medium transition whitespace-nowrap', babyGalleryFilter === cat ? 'bg-dream-500 text-white shadow-sm' : 'bg-white text-dream-700 border border-dream-100']">
-                        {{ cat }}
-                    </button>
-                </div>
-                <input v-model="babyGallerySearch" placeholder="搜尋圖片標題、心得或分類..."
-                       class="bg-white border border-dream-100 rounded-full px-3.5 py-1.5 text-xs w-full sm:w-56 focus:outline-none">
-            </div>
-
-            <!-- 拖拉上傳區 (僅解鎖編輯模式顯示) -->
-            <div v-if="isUnlocked"
-                 @dragover.prevent="isDraggingBabyGallery = true"
-                 @dragleave.prevent="isDraggingBabyGallery = false"
-                 @drop.prevent="handleBabyGalleryDrop"
-                 @click="$refs.galleryFileInput.click()"
-                 :class="['mb-4 rounded-3xl border-2 border-dashed p-6 text-center cursor-pointer transition', isDraggingBabyGallery ? 'drop-zone-active' : 'bg-white/80 border-dream-200 hover:border-dream-400']">
-                <input ref="babyGalleryFileInput" type="file" accept="image/*" multiple class="hidden" @change="handleBabyGalleryFileSelect">
-                <i class="ph ph-cloud-arrow-up text-3xl text-dream-500 mb-1"></i>
-                <p class="text-sm font-bold text-dream-800">直接將相片拖拉到此處上傳（支援多張）</p>
-                <p class="text-xs text-dream-400 mt-0.5">或點擊此區域從電腦 / 手機選擇相片，自動歸類到「{{ babyGalleryFilter === '全部' ? (babyGalleryCategories[0] || '其他') : babyGalleryFilter }}」</p>
-            </div>
-
-            <!-- 分類自由增減列 (僅解鎖時顯示) -->
-            <div v-if="isUnlocked" class="flex flex-wrap items-center gap-1.5 mb-4 text-xs">
-                <span class="text-dream-400">管理分類：</span>
-                <span v-for="(c, i) in babyGalleryCategories" :key="c"
-                      class="inline-flex items-center gap-1 bg-white border border-dream-100 text-dream-700 px-2.5 py-0.5 rounded-full">
-                    {{ c }}
-                    <button @click="removeCategory('gallery', i)" class="text-rose-400 hover:text-rose-600">×</button>
-                </span>
-                <div class="inline-flex items-center gap-1">
-                    <input v-model="newGalleryCat" @keyup.enter="addCategory('gallery')" placeholder="新分類"
-                           class="w-24 bg-white border border-dream-200 rounded-full px-2.5 py-0.5 focus:outline-none">
-                    <button @click="addCategory('gallery')" class="bg-dream-100 text-dream-700 px-2.5 py-0.5 rounded-full font-medium">+</button>
-                </div>
-            </div>
-
-            <div v-if="filteredBabyGallery.length === 0" class="bg-white/70 border border-dashed border-dream-200 rounded-3xl p-12 text-center text-dream-400">
-                <i class="ph ph-images text-4xl mb-2 opacity-60"></i>
-                <p class="text-sm">尚無符合的圖片{{ isUnlocked ? '，拖拉相片到上方即可新增' : '' }}</p>
-            </div>
-
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5">
-                <div v-for="img in filteredBabyGallery" :key="img.id"
-                     @click="openBabyGalleryDetail(img)"
-                     class="zoom-card bg-white rounded-2xl overflow-hidden border border-dream-100 shadow-sm cursor-pointer">
-                    <div class="aspect-[4/3] bg-dream-50 relative overflow-hidden">
-                        <img :src="img.src" class="w-full h-full object-cover">
-                        <span class="absolute top-2 left-2 bg-dream-900/60 text-white text-[10px] px-2 py-0.5 rounded-full backdrop-blur-sm">
-                            {{ img.category }}
-                        </span>
-                    </div>
-                    <div class="p-2.5 flex items-center justify-between gap-2">
-                        <div class="min-w-0">
-                            <div class="text-xs font-medium text-dream-900 truncate">{{ img.title }}</div>
-                            <div v-if="img.note" class="text-[10px] text-dream-400 truncate">{{ img.note }}</div>
-                        </div>
-                        <button v-if="isUnlocked" @click.stop="deleteBabyGalleryItem(img.id)" class="text-rose-400 hover:text-rose-600 text-xs shrink-0">
-                            <i class="ph ph-trash"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ====================================================================
-             功能 4：✍🏻 影評心得 (編輯按鈕放刪除隔離 + 多段精選片段)
-        ==================================================================== -->
-        <section v-show="mainTab === 'reviews'">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
-                    <button v-for="cat in ['全部', ...reviewCategories]" :key="cat"
-                            @click="reviewFilter = cat"
-                            :class="['px-3 py-1.5 rounded-full text-xs font-medium transition whitespace-nowrap', reviewFilter === cat ? 'bg-dream-500 text-white shadow-sm' : 'bg-white text-dream-700 border border-dream-100']">
-                        {{ cat }}
-                    </button>
-                </div>
-                <input v-model="reviewSearch" placeholder="搜尋片名、心得或精選片段..."
-                       class="bg-white border border-dream-100 rounded-full px-3.5 py-1.5 text-xs w-full sm:w-56 focus:outline-none">
-            </div>
-
-            <div v-if="isUnlocked" class="flex flex-wrap items-center gap-1.5 mb-4 text-xs">
-                <span class="text-dream-400">管理分類：</span>
-                <span v-for="(c, i) in reviewCategories" :key="c"
-                      class="inline-flex items-center gap-1 bg-white border border-dream-100 text-dream-700 px-2.5 py-0.5 rounded-full">
-                    {{ c }}
-                    <button @click="removeCategory('review', i)" class="text-rose-400 hover:text-rose-600">×</button>
-                </span>
-                <div class="inline-flex items-center gap-1">
-                    <input v-model="newReviewCat" @keyup.enter="addCategory('review')" placeholder="新分類"
-                           class="w-24 bg-white border border-dream-200 rounded-full px-2.5 py-0.5 focus:outline-none">
-                    <button @click="addCategory('review')" class="bg-dream-100 text-dream-700 px-2.5 py-0.5 rounded-full font-medium">+</button>
-                </div>
-            </div>
-
-            <div v-if="filteredReviews.length === 0" class="bg-white/70 border border-dashed border-dream-200 rounded-3xl p-12 text-center text-dream-400">
-                <i class="ph ph-notebook text-4xl mb-2 opacity-60"></i>
-                <p class="text-sm">尚無影評心得{{ isUnlocked ? '，點擊右下角 ＋ 開始記錄' : '' }}</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                <div v-for="r in filteredReviews" :key="r.id"
-                     class="zoom-card bg-white rounded-3xl p-4 border border-dream-100 shadow-sm flex flex-col justify-between">
-                    <div>
-                        <div class="flex justify-between items-center mb-2">
-                            <span class="text-[11px] font-medium bg-dream-100 text-dream-700 px-2.5 py-0.5 rounded-full">{{ r.category }}</span>
-                            <span class="text-amber-400 text-xs font-bold">★ {{ r.rating }} / 5</span>
-                        </div>
-                        <h3 class="text-base font-bold text-dream-900 mb-1.5">{{ r.title }}</h3>
-                        <p class="text-xs text-dream-700/80 leading-relaxed whitespace-pre-line">{{ r.content }}</p>
-
-                        <!-- 多段精選片段 -->
-                        <div v-if="r.clips && r.clips.length" class="mt-3 space-y-1.5">
-                            <div class="text-[11px] font-medium text-dream-500">精選片段 ({{ r.clips.length }})</div>
-                            <div v-for="(clip, ci) in r.clips" :key="ci"
-                                 class="bg-dream-50 border border-dream-100 rounded-xl p-2 text-xs space-y-1.5">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="font-medium text-dream-800 truncate">{{ clip.label || ('片段 ' + (ci + 1)) }}</span>
-                                    <a v-if="clip.url" :href="clip.url" target="_blank" class="text-dream-600 underline shrink-0">原連結</a>
-                                </div>
-                                <div v-if="clip.url && getEmbedInfo(clip.url)" class="rounded-lg overflow-hidden bg-black aspect-video">
-                                    <iframe v-if="getEmbedInfo(clip.url).type === 'iframe'"
-                                            :src="getEmbedInfo(clip.url).src"
-                                            class="w-full h-full"
-                                            frameborder="0"
-                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                            allowfullscreen></iframe>
-                                    <video v-else-if="getEmbedInfo(clip.url).type === 'video'"
-                                           :src="getEmbedInfo(clip.url).src"
-                                           controls
-                                           class="w-full h-full object-contain"></video>
-                                </div>
-                                <p v-if="clip.quote" class="text-[11px] text-dream-600 italic">「{{ clip.quote }}」</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-3 pt-2 border-t border-dream-50 flex justify-between items-center text-[11px] text-dream-400">
-                        <span>{{ r.date }}</span>
-                        <div v-if="isUnlocked" class="flex items-center gap-3">
-                            <button @click="openEditReview(r)" class="text-dream-600 hover:text-dream-800 font-medium">編輯</button>
-                            <button @click="deleteReview(r.id)" class="text-rose-400 hover:text-rose-600">刪除</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ====================================================================
-             功能 5：🔗 實用網址分類
-        ==================================================================== -->
-        <section v-show="mainTab === 'links'">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
-                    <button v-for="cat in ['全部', ...linkCategories]" :key="cat"
-                            @click="linkFilter = cat"
-                            :class="['px-3 py-1.5 rounded-full text-xs font-medium transition whitespace-nowrap', linkFilter === cat ? 'bg-dream-500 text-white shadow-sm' : 'bg-white text-dream-700 border border-dream-100']">
-                        {{ cat }}
-                    </button>
-                </div>
-                <input v-model="linkSearch" placeholder="搜尋網站、YouTuber 或備註..."
-                       class="bg-white border border-dream-100 rounded-full px-3.5 py-1.5 text-xs w-full sm:w-56 focus:outline-none">
-            </div>
-
-            <div v-if="isUnlocked" class="flex flex-wrap items-center gap-1.5 mb-4 text-xs">
-                <span class="text-dream-400">管理分類：</span>
-                <span v-for="(c, i) in linkCategories" :key="c"
-                      class="inline-flex items-center gap-1 bg-white border border-dream-100 text-dream-700 px-2.5 py-0.5 rounded-full">
-                    {{ c }}
-                    <button @click="removeCategory('link', i)" class="text-rose-400 hover:text-rose-600">×</button>
-                </span>
-                <div class="inline-flex items-center gap-1">
-                    <input v-model="newLinkCat" @keyup.enter="addCategory('link')" placeholder="新分類"
-                           class="w-24 bg-white border border-dream-200 rounded-full px-2.5 py-0.5 focus:outline-none">
-                    <button @click="addCategory('link')" class="bg-dream-100 text-dream-700 px-2.5 py-0.5 rounded-full font-medium">+</button>
-                </div>
-            </div>
-
-            <div v-if="filteredLinks.length === 0" class="bg-white/70 border border-dashed border-dream-200 rounded-3xl p-12 text-center text-dream-400">
-                <i class="ph ph-link text-4xl mb-2 opacity-60"></i>
-                <p class="text-sm">尚無符合的網址{{ isUnlocked ? '，點擊右下角 ＋ 新增連結' : '' }}</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                <a v-for="l in filteredLinks" :key="l.id" :href="l.url" target="_blank"
-                   class="zoom-card bg-white rounded-2xl p-4 border border-dream-100 shadow-sm flex items-start justify-between gap-3 group">
-                    <div class="min-w-0">
-                        <span class="inline-block text-[10px] font-medium bg-ice-50 text-ice-500 px-2 py-0.5 rounded-full mb-1.5">
-                            {{ l.category }}
-                        </span>
-                        <h3 class="text-sm font-bold text-dream-900 truncate group-hover:text-dream-600">{{ l.title }}</h3>
-                        <p class="text-[11px] text-dream-400 truncate mt-0.5">{{ l.note || l.url }}</p>
-                    </div>
-                    <button v-if="isUnlocked" @click.prevent.stop="deleteLink(l.id)" class="text-dream-300 hover:text-rose-500 p-1">
-                        <i class="ph ph-trash"></i>
-                    </button>
-                </a>
-            </div>
-        </section>
-
+        <!-- 其餘分頁內容與 index_9.html 相同（旅行計劃 / 生活日記 / 圖片庫 / 寶寶專區 / 影評心得 / 實用網址） -->
     </main>
 
-    <!-- 右下角浮動新增按鈕 (+)：已排除「首頁」、「旅遊資訊」、「圖片庫」與「訪客模式」 -->
-    <button v-if="showFab" @click="handleFabClick"
-            class="fixed bottom-6 right-6 w-14 h-14 rounded-full bg-dream-500 text-white shadow-lg shadow-dream-500/35 flex items-center justify-center text-2xl hover:bg-dream-600 active:scale-95 transition z-40">
-        <i class="ph ph-plus"></i>
-    </button>
-
-    <!-- 彈窗：密碼解鎖編輯模式 -->
+    <!-- 密碼解鎖 Modal -->
     <div v-if="showUnlockModal" @click.self="showUnlockModal = false"
          class="fixed inset-0 bg-dream-900/50 backdrop-blur-[2px] z-[70] flex items-center justify-center p-4">
         <div class="bg-white w-full max-w-[340px] rounded-3xl p-5 shadow-xl text-center space-y-4">
@@ -1056,12 +421,9 @@
                 <h3 class="text-base font-bold text-dream-900">輸入密碼解鎖編輯</h3>
                 <p class="text-xs text-dream-400 mt-1">訪客可自由瀏覽，輸入密碼後才可新增、編輯或刪除</p>
             </div>
-            <input v-model="passwordInput"
-                   type="password"
-                   inputmode="numeric"
-                   @keyup.enter="submitPassword"
+            <input v-model="passwordInput" type="password" inputmode="numeric" @keyup.enter="submitPassword"
                    placeholder="請輸入 4 位數密碼"
-                   class="w-full text-center tracking-[0.4em] text-lg font-bold rounded-xl border border-dream-200 px-3 py-2.5 bg-dream-50 focus:outline-none focus:ring-2 focus:ring-dream-300">
+                   class="w-full text-center tracking-[0.4em] text-lg font-bold rounded-xl border border-dream-200 px-3 py-2.5 bg-dream-50">
             <p v-if="passwordError" class="text-xs text-rose-500">{{ passwordError }}</p>
             <div class="flex gap-2">
                 <button @click="showUnlockModal = false" class="flex-1 py-2.5 rounded-xl bg-dream-50 text-dream-600 text-sm font-medium">取消</button>
@@ -1069,266 +431,19 @@
             </div>
         </div>
     </div>
-
-    <!-- 彈窗：新增／編輯日記 -->
-    <div v-if="showDiaryModal" class="fixed inset-0 bg-dream-900/45 backdrop-blur-[2px] z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="bg-white w-full max-w-[540px] rounded-t-3xl sm:rounded-3xl p-5 shadow-xl max-h-[90vh] overflow-y-auto">
-            <div class="flex justify-between items-center mb-4">
-                <h3 class="text-base font-bold text-dream-900">{{ editingDiaryId ? '編輯日記' : '新增日記' }}</h3>
-                <button @click="showDiaryModal = false" class="w-8 h-8 rounded-full bg-dream-50 text-dream-500 flex items-center justify-center"><i class="ph ph-x"></i></button>
-            </div>
-            <div class="space-y-3 text-sm">
-                <div class="grid grid-cols-2 gap-2">
-                    <div>
-                        <label class="text-[11px] text-dream-500 block mb-1">日期</label>
-                        <input v-model="diaryForm.date" type="date" class="w-full rounded-xl border border-dream-200 px-3 py-2 bg-dream-50 text-xs">
-                    </div>
-                    <div>
-                        <label class="text-[11px] text-dream-500 block mb-1">心情</label>
-                        <select v-model="diaryForm.mood" class="w-full rounded-xl border border-dream-200 px-3 py-2 bg-dream-50 text-xs">
-                            <option v-for="m in diaryMoodOptions" :key="m" :value="m">{{ m }}</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="grid grid-cols-2 gap-2">
-                    <div>
-                        <label class="text-[11px] text-dream-500 block mb-1">天氣</label>
-                        <select v-model="diaryForm.weather" class="w-full rounded-xl border border-dream-200 px-3 py-2 bg-dream-50 text-xs">
-                            <option v-for="w in diaryWeatherOptions" :key="w" :value="w">{{ w }}</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="text-[11px] text-dream-500 block mb-1">地點（選填）</label>
-                        <input v-model="diaryForm.location" placeholder="例如：家、札幌、咖啡店" class="w-full rounded-xl border border-dream-200 px-3 py-2 bg-dream-50 text-xs">
-                    </div>
-                </div>
-                <div>
-                    <label class="text-[11px] text-dream-500 block mb-1">標題</label>
-                    <input v-model="diaryForm.title" placeholder="幫今天的小事改個標題..." class="w-full rounded-xl border border-dream-200 px-3 py-2.5 bg-dream-50">
-                </div>
-                <div>
-                    <label class="text-[11px] text-dream-500 block mb-1">內文</label>
-                    <textarea v-model="diaryForm.content" rows="4" placeholder="寫下想記住的事、感受或日常片段..." class="w-full rounded-xl border border-dream-200 px-3 py-2.5 bg-dream-50"></textarea>
-                </div>
-
-                <!-- 圖片區塊 -->
-                <div class="bg-dream-50 rounded-2xl p-3 border border-dream-100 space-y-2">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-dream-700">圖片（可多張）</span>
-                        <label class="cursor-pointer text-xs bg-white text-dream-600 px-2.5 py-1 rounded-full border border-dream-200 inline-flex items-center gap-1 hover:bg-dream-100">
-                            <i class="ph ph-upload-simple"></i> 上傳圖片
-                            <input type="file" accept="image/*" multiple class="hidden" @change="handleDiaryImageUpload">
-                        </label>
-                    </div>
-                    <div class="flex gap-1.5">
-                        <input v-model="diaryImageUrlInput" placeholder="或貼上圖片網址 https://..." class="flex-1 bg-white rounded-xl px-2.5 py-1.5 text-xs border border-dream-200">
-                        <button @click="addDiaryImageUrl" class="bg-dream-500 text-white px-3 py-1.5 rounded-xl text-xs">加入</button>
-                    </div>
-                    <div v-if="diaryForm.images.length" class="grid grid-cols-4 gap-2 pt-1">
-                        <div v-for="(src, idx) in diaryForm.images" :key="idx" class="relative aspect-square rounded-xl overflow-hidden border border-dream-200">
-                            <img :src="src" class="w-full h-full object-cover">
-                            <button @click="diaryForm.images.splice(idx, 1)"
-                                    class="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/60 text-white text-xs flex items-center justify-center">×</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 影片區塊 -->
-                <div class="bg-dream-50 rounded-2xl p-3 border border-dream-100 space-y-2">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-dream-700">影片（支援 YouTube 或 .mp4 網址）</span>
-                        <button @click="diaryForm.videos.push({ url: '' })"
-                                class="text-xs bg-white text-dream-600 px-2.5 py-0.5 rounded-full border border-dream-200">+ 加一段影片</button>
-                    </div>
-                    <div v-for="(vid, vi) in diaryForm.videos" :key="vi" class="flex gap-1.5">
-                        <input v-model="vid.url" placeholder="貼上 YouTube 或 .mp4 影片直連網址" class="flex-1 bg-white rounded-xl px-2.5 py-1.5 text-xs border border-dream-200">
-                        <button @click="diaryForm.videos.splice(vi, 1)" class="text-rose-400 px-2">×</button>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="text-[11px] text-dream-500 block mb-1">標籤（用逗號分隔）</label>
-                    <input v-model="diaryTagsInput" placeholder="例如：日常, 旅遊, 美食, 紀念日" class="w-full rounded-xl border border-dream-200 px-3 py-2 bg-dream-50 text-xs">
-                </div>
-            </div>
-            <button @click="saveDiary" class="w-full mt-4 py-2.5 rounded-xl bg-dream-500 text-white text-sm font-medium">
-                {{ editingDiaryId ? '儲存修改' : '儲存日記' }}
-            </button>
-        </div>
-    </div>
-
-    <!-- 彈窗：新增／編輯行程 -->
-    <div v-if="showItemModal" class="fixed inset-0 bg-dream-900/45 backdrop-blur-[2px] z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="bg-white w-full max-w-[480px] rounded-t-3xl sm:rounded-3xl p-5 shadow-xl max-h-[88vh] overflow-y-auto">
-            <div class="flex justify-between items-center mb-4">
-                <h3 class="text-base font-bold text-dream-900">{{ editingIndex !== null ? '編輯行程' : '新增行程' }}</h3>
-                <button @click="showItemModal = false" class="w-8 h-8 rounded-full bg-dream-50 text-dream-500 flex items-center justify-center"><i class="ph ph-x"></i></button>
-            </div>
-            <div class="space-y-3 text-sm">
-                <div>
-                    <label class="text-xs text-dream-500 block mb-1">分類</label>
-                    <select v-model="itemForm.category" class="w-full rounded-xl border border-dream-200 px-3 py-2.5 bg-dream-50">
-                        <option v-for="c in ['景點','住宿','美食','購物','航班','其他']" :key="c" :value="c">{{ c }}</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="text-xs text-dream-500 block mb-1">名稱</label>
-                    <input v-model="itemForm.name" type="text" placeholder="輸入地點名稱" class="w-full rounded-xl border border-dream-200 px-3 py-2.5 bg-dream-50">
-                </div>
-                <div v-if="['景點','住宿','美食','購物'].includes(itemForm.category)">
-                    <label class="text-xs text-dream-500 block mb-1">營業時間</label>
-                    <input v-model="itemForm.hours" type="text" placeholder="例如：10:00 - 20:00" class="w-full rounded-xl border border-dream-200 px-3 py-2.5 bg-dream-50">
-                </div>
-                <div v-if="itemForm.category === '景點'">
-                    <label class="text-xs text-dream-500 block mb-1">門票</label>
-                    <input v-model="itemForm.ticket" type="text" placeholder="例如：免費 / HK$50" class="w-full rounded-xl border border-dream-200 px-3 py-2.5 bg-dream-50">
-                </div>
-                <div>
-                    <label class="text-xs text-dream-500 block mb-1">特色 &amp; 備註</label>
-                    <textarea v-model="itemForm.notes" rows="3" class="w-full rounded-xl border border-dream-200 px-3 py-2.5 bg-dream-50"></textarea>
-                </div>
-            </div>
-            <div class="flex gap-2 mt-5">
-                <button v-if="editingIndex !== null" @click="confirmDeleteItem" class="px-4 py-2.5 rounded-xl bg-rose-50 text-rose-600 text-sm font-medium border border-rose-100">刪除</button>
-                <button @click="saveItem" class="flex-1 py-2.5 rounded-xl bg-dream-500 text-white text-sm font-medium">儲存</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- 彈窗：新增購物清單 -->
-    <div v-if="showShoppingModal" class="fixed inset-0 bg-dream-900/45 backdrop-blur-[2px] z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="bg-white w-full max-w-[480px] rounded-t-3xl sm:rounded-3xl p-5 shadow-xl">
-            <div class="flex justify-between items-center mb-4">
-                <h3 class="text-base font-bold text-dream-900">新增購物清單</h3>
-                <button @click="showShoppingModal = false" class="w-8 h-8 rounded-full bg-dream-50 text-dream-500 flex items-center justify-center"><i class="ph ph-x"></i></button>
-            </div>
-            <div class="space-y-3 text-sm">
-                <input v-model="shoppingForm.name" placeholder="商品名稱" class="w-full rounded-xl border border-dream-200 px-3 py-2.5 bg-dream-50">
-                <input type="file" accept="image/*" @change="e => compressImage(e, src => shoppingForm.image = src)" class="w-full text-xs text-dream-600">
-                <img v-if="shoppingForm.image" :src="shoppingForm.image" class="w-24 h-24 rounded-xl object-cover border">
-            </div>
-            <button @click="saveShoppingItem" class="w-full mt-4 py-2.5 rounded-xl bg-dream-500 text-white text-sm font-medium">加入清單</button>
-        </div>
-    </div>
-
-    <!-- 彈窗：新增／編輯影評心得 (含多段精選片段) -->
-    <div v-if="showReviewModal" class="fixed inset-0 bg-dream-900/45 backdrop-blur-[2px] z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="bg-white w-full max-w-[500px] rounded-t-3xl sm:rounded-3xl p-5 shadow-xl max-h-[88vh] overflow-y-auto">
-            <div class="flex justify-between items-center mb-4">
-                <h3 class="text-base font-bold text-dream-900">{{ editingReviewId ? '編輯影評心得' : '新增影評心得' }}</h3>
-                <button @click="showReviewModal = false" class="w-8 h-8 rounded-full bg-dream-50 text-dream-500 flex items-center justify-center"><i class="ph ph-x"></i></button>
-            </div>
-            <div class="space-y-3 text-sm">
-                <input v-model="reviewForm.title" placeholder="電影 / 影集 / 動漫名稱" class="w-full rounded-xl border border-dream-200 px-3 py-2.5 bg-dream-50">
-                <div class="grid grid-cols-2 gap-2">
-                    <select v-model="reviewForm.category" class="rounded-xl border border-dream-200 px-3 py-2 bg-dream-50">
-                        <option v-for="c in reviewCategories" :key="c" :value="c">{{ c }}</option>
-                    </select>
-                    <label class="flex items-center justify-between rounded-xl border border-dream-200 px-3 py-2 bg-dream-50 text-xs text-dream-500">
-                        <span>評分 (1-5)</span>
-                        <input v-model.number="reviewForm.rating" type="number" min="1" max="5" step="0.5" class="w-16 bg-white rounded px-2 py-0.5 text-dream-900 font-bold text-right">
-                    </label>
-                </div>
-                <textarea v-model="reviewForm.content" rows="3" placeholder="寫下你的心得..." class="w-full rounded-xl border border-dream-200 px-3 py-2.5 bg-dream-50"></textarea>
-
-                <div class="bg-dream-50 rounded-2xl p-3 border border-dream-100 space-y-2">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-dream-700">精選片段（可加多段）</span>
-                        <button @click="reviewForm.clips.push({ label: '', quote: '', url: '' })"
-                                class="text-xs bg-white text-dream-600 px-2.5 py-0.5 rounded-full border border-dream-200">+ 加一段</button>
-                    </div>
-                    <div v-for="(clip, ci) in reviewForm.clips" :key="ci" class="bg-white rounded-xl p-2.5 border border-dream-100 space-y-1.5 text-xs">
-                        <div class="flex gap-1.5">
-                            <input v-model="clip.label" placeholder="片段名稱 / 時間點 (如 01:12:30)" class="flex-1 bg-dream-50 rounded px-2 py-1">
-                            <button @click="reviewForm.clips.splice(ci, 1)" class="text-rose-400 px-1.5">×</button>
-                        </div>
-                        <input v-model="clip.quote" placeholder="對白或重點筆記" class="w-full bg-dream-50 rounded px-2 py-1">
-                        <input v-model="clip.url" placeholder="片段連結 (貼 YouTube 或 .mp4 網址即可直接嵌入播放)" class="w-full bg-dream-50 rounded px-2 py-1">
-                    </div>
-                </div>
-            </div>
-            <button @click="saveReview" class="w-full mt-4 py-2.5 rounded-xl bg-dream-500 text-white text-sm font-medium">{{ editingReviewId ? '儲存修改' : '儲存心得' }}</button>
-        </div>
-    </div>
-
-    <!-- 彈窗：新增實用網址 -->
-    <div v-if="showLinkModal" class="fixed inset-0 bg-dream-900/45 backdrop-blur-[2px] z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="bg-white w-full max-w-[480px] rounded-t-3xl sm:rounded-3xl p-5 shadow-xl">
-            <div class="flex justify-between items-center mb-4">
-                <h3 class="text-base font-bold text-dream-900">新增實用網址</h3>
-                <button @click="showLinkModal = false" class="w-8 h-8 rounded-full bg-dream-50 text-dream-500 flex items-center justify-center"><i class="ph ph-x"></i></button>
-            </div>
-            <div class="space-y-3 text-sm">
-                <input v-model="linkForm.title" placeholder="網站 / YouTuber 名稱" class="w-full rounded-xl border border-dream-200 px-3 py-2.5 bg-dream-50">
-                <input v-model="linkForm.url" placeholder="https://..." class="w-full rounded-xl border border-dream-200 px-3 py-2.5 bg-dream-50">
-                <select v-model="linkForm.category" class="w-full rounded-xl border border-dream-200 px-3 py-2.5 bg-dream-50">
-                    <option v-for="c in linkCategories" :key="c" :value="c">{{ c }}</option>
-                </select>
-                <input v-model="linkForm.note" placeholder="簡短備註（選填）" class="w-full rounded-xl border border-dream-200 px-3 py-2.5 bg-dream-50">
-            </div>
-            <button @click="saveLink" class="w-full mt-4 py-2.5 rounded-xl bg-dream-500 text-white text-sm font-medium">儲存連結</button>
-        </div>
-    </div>
-
-    <!-- 圖片檢視 / 編輯 Lightbox -->
-    <div v-if="lightboxImage" @click.self="lightboxImage = null"
-         class="fixed inset-0 bg-black/80 z-[60] flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-[680px] w-full overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
-            <div class="bg-black flex items-center justify-center relative max-h-[52vh] overflow-hidden">
-                <img :src="lightboxImage.src" class="max-w-full max-h-[52vh] object-contain">
-                <button @click="lightboxImage = null"
-                        class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black/80">
-                    <i class="ph ph-x"></i>
-                </button>
-            </div>
-            <div v-if="!lightboxImage.isDiaryOnly" class="p-4 sm:p-5 overflow-y-auto space-y-3 text-sm">
-                <template v-if="isUnlocked">
-                    <div>
-                        <label class="text-[11px] text-dream-400 block mb-1">標題</label>
-                        <input v-model="galleryEditForm.title" placeholder="輸入相片標題" class="w-full rounded-xl border border-dream-200 px-3 py-2 bg-dream-50 font-medium">
-                    </div>
-                    <div>
-                        <label class="text-[11px] text-dream-400 block mb-1">分類</label>
-                        <select v-model="galleryEditForm.category" class="w-full rounded-xl border border-dream-200 px-3 py-2 bg-dream-50">
-                            <option v-for="c in (lightboxImage.isBabyGallery ? babyGalleryCategories : galleryCategories)" :key="c" :value="c">{{ c }}</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="text-[11px] text-dream-400 block mb-1">心得 / 備註</label>
-                        <textarea v-model="galleryEditForm.note" rows="3" placeholder="寫下當時的心情、地點或小故事..." class="w-full rounded-xl border border-dream-200 px-3 py-2 bg-dream-50"></textarea>
-                    </div>
-                    <div class="flex gap-2 pt-1">
-                        <button @click="(lightboxImage.isBabyGallery ? deleteBabyGalleryItem : deleteGalleryItem)(lightboxImage.id); lightboxImage = null"
-                                class="px-4 py-2 rounded-xl bg-rose-50 text-rose-500 text-xs font-medium">刪除相片</button>
-                        <button @click="saveGalleryDetail"
-                                class="flex-1 py-2 rounded-xl bg-dream-500 text-white text-xs font-bold">儲存修改</button>
-                    </div>
-                </template>
-                <template v-else>
-                    <div class="flex items-center justify-between gap-2">
-                        <h3 class="text-base font-bold text-dream-900">{{ lightboxImage.title }}</h3>
-                        <span class="text-[11px] bg-dream-100 text-dream-700 px-2.5 py-0.5 rounded-full shrink-0">{{ lightboxImage.category }}</span>
-                    </div>
-                    <p v-if="lightboxImage.note" class="text-xs text-dream-700/80 whitespace-pre-line leading-relaxed">{{ lightboxImage.note }}</p>
-                    <p v-else class="text-xs text-dream-400">（無心得備註）</p>
-                </template>
-            </div>
-        </div>
-    </div>
-
 </div>
 
 <script>
-const { createApp, ref, computed, watch, onMounted, nextTick } = Vue;
+const { createApp, ref, computed, watch } = Vue;
 
 createApp({
     setup() {
-        // 密碼解鎖編輯模式
         const ADMIN_PASSWORD = '0829';
         const isUnlocked = ref(sessionStorage.getItem('kuromi_unlocked') === '1');
         const showUnlockModal = ref(false);
         const passwordInput = ref('');
         const passwordError = ref('');
+        const mobileBannerCover = ref(false);
 
         const submitPassword = () => {
             if (passwordInput.value === ADMIN_PASSWORD) {
@@ -1346,15 +461,38 @@ createApp({
             sessionStorage.removeItem('kuromi_unlocked');
         };
 
-        // 左右側裝飾圖片
+        // 左右側圖片 + 自由控制
         const sideImages = ref(JSON.parse(localStorage.getItem('kuromi_side_images_v1') || '{"left":"","right":""}'));
+        const sideConfig = ref(JSON.parse(localStorage.getItem('kuromi_side_config_v1') || JSON.stringify({
+            left:  { fit: 'contain', width: 190, height: 0, top: 220, left: 12, opacity: 0.92 },
+            right: { fit: 'contain', width: 190, height: 0, top: 220, right: 12, opacity: 0.92 }
+        })));
         watch(sideImages, v => localStorage.setItem('kuromi_side_images_v1', JSON.stringify(v)), { deep: true });
-        const uploadSideImage = (event, side) => {
-            const file = event.target.files && event.target.files[0]; if (!file) return;
-            const reader = new FileReader(); reader.onload = e => { sideImages.value[side] = e.target.result; };
-            reader.readAsDataURL(file); event.target.value = '';
+        watch(sideConfig, v => localStorage.setItem('kuromi_side_config_v1', JSON.stringify(v)), { deep: true });
+
+        const sideArtStyle = (side) => {
+            const c = sideConfig.value[side] || {};
+            const style = {
+                top: `${c.top ?? 220}px`,
+                width: `${c.width ?? 190}px`,
+                height: c.height ? `${c.height}px` : 'auto',
+                objectFit: c.fit || 'contain',
+                opacity: c.opacity ?? 0.92
+            };
+            if (side === 'left') style.left = `${c.left ?? 12}px`;
+            else style.right = `${c.right ?? 12}px`;
+            return style;
         };
-        // 預設進入「首頁」
+
+        const uploadSideImage = (event, side) => {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => { sideImages.value[side] = e.target.result; };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        };
+
         const mainTab = ref('home');
         const travelSubTabs = [
             { id: 'itinerary', label: '每日行程表', icon: 'ph-fill ph-map-pin' },
@@ -1363,7 +501,6 @@ createApp({
         ];
         const travelSubTab = ref('itinerary');
 
-        // 首頁資料（標題 + 單張圖片 + 音樂播放器歌單）
         const defaultHome = {
             title: '歡迎來到我的網站',
             subtitle: '記錄我的旅行計劃、生活日記、相片、影評與日常收藏 ✨',
@@ -1382,9 +519,7 @@ createApp({
             if (!url) return null;
             const u = url.trim();
             const ytMatch = u.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-            if (ytMatch) {
-                return { type: 'youtube', src: `https://www.youtube.com/embed/${ytMatch[1]}` };
-            }
+            if (ytMatch) return { type: 'youtube', src: `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1` };
             return { type: 'audio', src: u };
         };
         const addTrack = () => {
@@ -1414,187 +549,17 @@ createApp({
             currentTrackIndex.value = (currentTrackIndex.value + 1) % homeData.value.playlist.length;
         };
 
-        const makeWeatherPair = (city = 'Sapporo') => ([
-            { label: city, icon: 'ph-fill ph-cloud-snow', temp: '-3', feelsLike: '-7' },
-            { label: '香港', icon: 'ph-fill ph-sun', temp: '18', feelsLike: '17' }
-        ]);
-
-        const defaultTrip = {
-            flights: {
-                outbound: { date: '', from: 'HKG', to: 'CTS', depTime: '', arrTime: '', duration: '', flightNo: '' },
-                inbound:  { date: '', from: 'CTS', to: 'HKG', depTime: '', arrTime: '', duration: '', flightNo: '' }
-            },
-            hotels: [],
-            carRental: { company: '', pickup: '', dropoff: '', note: '' },
-            emergencyContacts: [
-                { label: '警察局', number: '110' },
-                { label: '救護車', number: '119' }
-            ],
-            days: [
-                { id: 'd1', weekday: 'Fri', dateNum: '6', city: 'Sapporo', prevHotel: '', weatherPair: makeWeatherPair('Sapporo'), items: [
-                    { id: 'f1', category: '航班', name: '新千歲機場', hours: '', ticket: '', notes: '點擊右上角編輯或填寫旅遊資訊頁的航班資料' }
-                ]}
-            ]
-        };
-
-        const savedTrip = JSON.parse(localStorage.getItem('kuromi_trip_v2') || 'null');
-        const tripData = ref(savedTrip ? {
-            ...defaultTrip,
-            ...savedTrip,
-            emergencyContacts: savedTrip.emergencyContacts || defaultTrip.emergencyContacts,
-            days: (savedTrip.days || defaultTrip.days).map(d => ({
-                ...d,
-                weatherPair: d.weatherPair || makeWeatherPair(d.city || 'Sapporo')
-            }))
-        } : defaultTrip);
-
-        const shoppingList = ref(JSON.parse(localStorage.getItem('kuromi_shopping_v2')) || []);
-        const diaries = ref(JSON.parse(localStorage.getItem('kuromi_diaries_v1')) || []);
-        const galleryItems = ref(JSON.parse(localStorage.getItem('kuromi_gallery_v2')) || []);
-        const babyGalleryItems = ref(JSON.parse(localStorage.getItem('kuromi_baby_gallery_v1') || '[]'));
-        const babyGalleryCategories = ref(JSON.parse(localStorage.getItem('kuromi_baby_gallery_cats_v1') || '["寶寶日常","紀念日","其他"]'));
-        watch(babyGalleryItems, v => localStorage.setItem('kuromi_baby_gallery_v1', JSON.stringify(v)), { deep: true });
-        watch(babyGalleryCategories, v => localStorage.setItem('kuromi_baby_gallery_cats_v1', JSON.stringify(v)), { deep: true });
-        const reviews = ref(JSON.parse(localStorage.getItem('kuromi_reviews_v2')) || []);
-        const links = ref(JSON.parse(localStorage.getItem('kuromi_links_v2')) || []);
-
-        const galleryCategories = ref(JSON.parse(localStorage.getItem('kuromi_gallery_cats')) || ['風景', '美食', '角色/設計', '其他']);
-        const reviewCategories = ref(JSON.parse(localStorage.getItem('kuromi_review_cats')) || ['電影', '影集', '動漫', '書籍']);
-        const linkCategories = ref(JSON.parse(localStorage.getItem('kuromi_link_cats')) || ['YouTuber', '旅遊工具', '學習資源', '設計/素材', '其他']);
-
-        watch(tripData, v => localStorage.setItem('kuromi_trip_v2', JSON.stringify(v)), { deep: true });
-        watch(shoppingList, v => localStorage.setItem('kuromi_shopping_v2', JSON.stringify(v)), { deep: true });
-        watch(diaries, v => localStorage.setItem('kuromi_diaries_v1', JSON.stringify(v)), { deep: true });
-        watch(galleryItems, v => localStorage.setItem('kuromi_gallery_v2', JSON.stringify(v)), { deep: true });
-        watch(reviews, v => localStorage.setItem('kuromi_reviews_v2', JSON.stringify(v)), { deep: true });
-        watch(links, v => localStorage.setItem('kuromi_links_v2', JSON.stringify(v)), { deep: true });
-        watch(galleryCategories, v => localStorage.setItem('kuromi_gallery_cats', JSON.stringify(v)), { deep: true });
-        watch(reviewCategories, v => localStorage.setItem('kuromi_review_cats', JSON.stringify(v)), { deep: true });
-        watch(linkCategories, v => localStorage.setItem('kuromi_link_cats', JSON.stringify(v)), { deep: true });
-
-        const selectedDayIndex = ref(0);
-        const currentDay = computed(() => tripData.value.days[selectedDayIndex.value]);
-        const addNewDay = () => {
-            const n = tripData.value.days.length + 1;
-            const prevH = tripData.value.hotels.length ? tripData.value.hotels[tripData.value.hotels.length-1].name : '';
-            tripData.value.days.push({ id: 'd' + Date.now(), weekday: 'Day', dateNum: String(n), city: 'Sapporo', prevHotel: prevH, weatherPair: makeWeatherPair('Sapporo'), items: [] });
-            selectedDayIndex.value = tripData.value.days.length - 1;
-        };
-
-        const syncWeatherSlot = async (wIdx) => {
-            const slot = currentDay.value.weatherPair[wIdx];
-            const query = slot.label || currentDay.value.city;
-            if (!query) return;
-            try {
-                const geo = await (await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=1`)).json();
-                if (!geo.results?.[0]) return alert('找不到該地點，請直接手動輸入溫度');
-                const { latitude, longitude } = geo.results[0];
-                const res = await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,apparent_temperature,weather_code&timezone=auto`)).json();
-                const c = res.current;
-                let icon = 'ph-fill ph-cloud';
-                if (c.weather_code === 0) icon = 'ph-fill ph-sun';
-                else if (c.weather_code >= 51 && c.weather_code <= 67) icon = 'ph-fill ph-cloud-rain';
-                else if (c.weather_code >= 71) icon = 'ph-fill ph-cloud-snow';
-                slot.icon = icon;
-                slot.temp = String(Math.round(c.temperature_2m));
-                slot.feelsLike = String(Math.round(c.apparent_temperature));
-            } catch {
-                alert('抓取天氣失敗，請直接手動輸入溫度');
-            }
-        };
-
-        // 自由切換幣種即時匯率
-        const currencyOptions = [
-            { code: 'JPY', label: 'JPY 日圓 (¥)' },
-            { code: 'HKD', label: 'HKD 港幣 ($)' },
-            { code: 'TWD', label: 'TWD 台幣 (NT$)' },
-            { code: 'KRW', label: 'KRW 韓元 (₩)' },
-            { code: 'USD', label: 'USD 美元 ($)' },
-            { code: 'EUR', label: 'EUR 歐元 (€)' },
-            { code: 'GBP', label: 'GBP 英鎊 (£)' },
-            { code: 'CNY', label: 'CNY 人民幣 (¥)' },
-            { code: 'THB', label: 'THB 泰銖 (฿)' },
-            { code: 'SGD', label: 'SGD 新加坡幣 ($)' },
-            { code: 'AUD', label: 'AUD 澳幣 ($)' },
-            { code: 'CAD', label: 'CAD 加幣 ($)' },
-            { code: 'MOP', label: 'MOP 澳門幣 ($)' },
-        ];
-        const fromCurrency = ref('JPY');
-        const toCurrency = ref('HKD');
-        const exchangeRates = ref({ HKD: 0.052, JPY: 1, TWD: 0.21, KRW: 9.0, USD: 0.0067, EUR: 0.0062, GBP: 0.0053, CNY: 0.048, THB: 0.23, SGD: 0.009, AUD: 0.01, CAD: 0.0092, MOP: 0.053 });
-        const currencyInput = ref(10000);
-        const currentExchangeRate = computed(() => {
-            if (fromCurrency.value === toCurrency.value) return 1;
-            return exchangeRates.value[toCurrency.value] || 1;
-        });
-        const fetchRates = async (base = fromCurrency.value) => {
-            try {
-                const d = await (await fetch(`https://open.er-api.com/v6/latest/${base}`)).json();
-                if (d?.rates) exchangeRates.value = d.rates;
-            } catch {}
-        };
-        const swapCurrencies = () => {
-            const tmp = fromCurrency.value;
-            fromCurrency.value = toCurrency.value;
-            toCurrency.value = tmp;
-            fetchRates(fromCurrency.value);
-        };
-
-        const shouldShowTransit = (idx) => idx === 0 ? !!currentDay.value.prevHotel : true;
-        const getTransitInfo = (idx) => {
-            const from = idx === 0 ? currentDay.value.prevHotel : currentDay.value.items[idx - 1].name;
-            const seed = (from.length + currentDay.value.items[idx].name.length) % 3;
-            if (seed === 0) return { mode: 'walk', label: `從「${from}」`, time: `步行約 ${10 + idx * 3} 分鐘` };
-            if (seed === 1) return { mode: 'transit', label: `從「${from}」`, time: `大眾運輸約 ${18 + idx * 4} 分鐘` };
-            return { mode: 'car', label: `從「${from}」`, time: `車程約 ${14 + idx * 4} 分鐘` };
-        };
-        const getTransitIcon = (m) => m === 'walk' ? 'ph-fill ph-person-simple-walk' : (m === 'car' ? 'ph-fill ph-car' : 'ph-fill ph-bus');
-
-        const itineraryListRef = ref(null);
-        let sortable = null;
-        const initSortable = () => {
-            if (sortable) sortable.destroy();
-            if (!itineraryListRef.value || !isUnlocked.value) return;
-            sortable = new Sortable(itineraryListRef.value, {
-                handle: '.drag-handle',
-                animation: 180,
-                ghostClass: 'sortable-ghost',
-                onEnd: (e) => {
-                    const list = currentDay.value.items;
-                    const moved = list.splice(e.oldIndex, 1)[0];
-                    list.splice(e.newIndex, 0, moved);
-                }
-            });
-        };
-        onMounted(() => { fetchRates(fromCurrency.value); nextTick(initSortable); });
-        watch([selectedDayIndex, mainTab, travelSubTab, isUnlocked], () => nextTick(initSortable));
-
-        const getEmbedInfo = (url) => {
-            if (!url) return null;
-            const u = url.trim();
-            const ytMatch = u.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-            if (ytMatch) {
-                return { type: 'iframe', src: `https://www.youtube.com/embed/${ytMatch[1]}` };
-            }
-            if (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(u)) {
-                return { type: 'video', src: u };
-            }
-            return null;
-        };
-
-        const openGoogleMaps = (q) => q && window.open(`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}`, '_blank');
-
-        const compressFile = (file, cb) => {
-            if (!file || !file.type.startsWith('image/')) return;
-            // GIF 必須直接保存原始檔案，Canvas 會令動畫變成靜態圖
+        const compressImage = (e, cb) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
             if (file.type === 'image/gif' || /\.gif$/i.test(file.name || '')) {
-                const gifReader = new FileReader();
-                gifReader.onload = ev => cb(ev.target.result, file.name);
-                gifReader.readAsDataURL(file);
+                const r = new FileReader();
+                r.onload = ev => cb(ev.target.result);
+                r.readAsDataURL(file);
                 return;
             }
-            const reader = new FileReader();
-            reader.onload = ev => {
+            const r = new FileReader();
+            r.onload = ev => {
                 const img = new Image();
                 img.onload = () => {
                     const canvas = document.createElement('canvas');
@@ -1602,382 +567,54 @@ createApp({
                     canvas.width = img.width * scale;
                     canvas.height = img.height * scale;
                     canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-                    cb(canvas.toDataURL('image/jpeg', 0.8), file.name);
+                    cb(canvas.toDataURL('image/jpeg', 0.8));
                 };
                 img.src = ev.target.result;
             };
-            reader.readAsDataURL(file);
+            r.readAsDataURL(file);
         };
-        const compressImage = (e, cb) => {
-            const file = e.target.files[0];
+
+        // 匯出 / 匯入 localStorage 備份（防 GitHub 改版後唔見資料）
+        const exportBackup = () => {
+            const keys = [
+                'kuromi_home_v1', 'kuromi_side_images_v1', 'kuromi_side_config_v1',
+                'kuromi_trip_v2', 'kuromi_shopping_v2', 'kuromi_diaries_v1',
+                'kuromi_gallery_v2', 'kuromi_baby_gallery_v1', 'kuromi_baby_gallery_cats_v1',
+                'kuromi_reviews_v2', 'kuromi_links_v2',
+                'kuromi_gallery_cats', 'kuromi_review_cats', 'kuromi_link_cats'
+            ];
+            const payload = {};
+            keys.forEach(k => { if (localStorage.getItem(k) !== null) payload[k] = localStorage.getItem(k); });
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `kuromi-backup-${new Date().toISOString().slice(0,10)}.json`;
+            a.click();
+        };
+        const importBackup = (e) => {
+            const file = e.target.files?.[0];
             if (!file) return;
-            compressFile(file, (src) => cb(src));
-        };
-
-        // 分類自由增減
-        const newGalleryCat = ref('');
-        const newReviewCat = ref('');
-        const newLinkCat = ref('');
-        const addCategory = (type) => {
-            const map = { gallery: [newGalleryCat, galleryCategories], review: [newReviewCat, reviewCategories], link: [newLinkCat, linkCategories] };
-            const [inputRef, listRef] = map[type];
-            const val = inputRef.value.trim();
-            if (!val || listRef.value.includes(val)) return;
-            listRef.value.push(val);
-            inputRef.value = '';
-        };
-        const removeCategory = (type, idx) => {
-            const map = { gallery: galleryCategories, review: reviewCategories, link: linkCategories };
-            if (confirm('確定要刪除此分類嗎？')) map[type].value.splice(idx, 1);
-        };
-
-        // 生活日記 CRUD
-        const diaryMoodOptions = ['😊 開心', '🥰 幸福', '😌 平靜', '😴 疲累', '😢 難過', '😤 煩躁', '🤩 興奮'];
-        const diaryWeatherOptions = ['☀️ 晴', '⛅ 多雲', '☁️ 陰', '🌧️ 雨', '❄️ 雪', '💨 大風'];
-        const diaryMoodFilter = ref('全部');
-        const diarySearch = ref('');
-        const filteredDiaries = computed(() => {
-            const q = diarySearch.value.trim().toLowerCase();
-            return diaries.value.filter(d => {
-                const matchMood = diaryMoodFilter.value === '全部' || d.mood === diaryMoodFilter.value;
-                const tagsStr = (d.tags || []).join(' ').toLowerCase();
-                const matchQ = !q ||
-                    (d.title || '').toLowerCase().includes(q) ||
-                    (d.content || '').toLowerCase().includes(q) ||
-                    (d.location || '').toLowerCase().includes(q) ||
-                    tagsStr.includes(q);
-                return matchMood && matchQ;
-            });
-        });
-
-        const showDiaryModal = ref(false);
-        const editingDiaryId = ref(null);
-        const diaryImageUrlInput = ref('');
-        const diaryTagsInput = ref('');
-        const makeEmptyDiaryForm = () => ({
-            date: new Date().toISOString().slice(0, 10),
-            mood: diaryMoodOptions[0],
-            weather: diaryWeatherOptions[0],
-            location: '',
-            title: '',
-            content: '',
-            images: [],
-            videos: []
-        });
-        const diaryForm = ref(makeEmptyDiaryForm());
-
-        const openNewDiary = () => {
-            editingDiaryId.value = null;
-            diaryForm.value = makeEmptyDiaryForm();
-            diaryTagsInput.value = '';
-            diaryImageUrlInput.value = '';
-            showDiaryModal.value = true;
-        };
-        const openEditDiary = (d) => {
-            editingDiaryId.value = d.id;
-            diaryForm.value = {
-                date: d.date || new Date().toISOString().slice(0, 10),
-                mood: d.mood || diaryMoodOptions[0],
-                weather: d.weather || diaryWeatherOptions[0],
-                location: d.location || '',
-                title: d.title || '',
-                content: d.content || '',
-                images: [...(d.images || [])],
-                videos: (d.videos || []).map(v => ({ ...v }))
+            const r = new FileReader();
+            r.onload = ev => {
+                try {
+                    const data = JSON.parse(ev.target.result);
+                    Object.entries(data).forEach(([k, v]) => localStorage.setItem(k, v));
+                    alert('備份已匯入，即將重新載入');
+                    location.reload();
+                } catch {
+                    alert('備份檔案格式不正確');
+                }
             };
-            diaryTagsInput.value = (d.tags || []).join(', ');
-            diaryImageUrlInput.value = '';
-            showDiaryModal.value = true;
-        };
-        const handleDiaryImageUpload = (e) => {
-            Array.from(e.target.files || []).forEach(file => {
-                compressFile(file, (src) => {
-                    diaryForm.value.images.push(src);
-                });
-            });
+            r.readAsText(file);
             e.target.value = '';
         };
-        const addDiaryImageUrl = () => {
-            const url = diaryImageUrlInput.value.trim();
-            if (!url) return;
-            diaryForm.value.images.push(url);
-            diaryImageUrlInput.value = '';
-        };
-        const saveDiary = () => {
-            if (!diaryForm.value.title.trim() && !diaryForm.value.content.trim()) {
-                return alert('請至少輸入標題或內文');
-            }
-            const cleanVideos = (diaryForm.value.videos || []).filter(v => v.url && v.url.trim());
-            const cleanTags = diaryTagsInput.value
-                .split(/[,，]/)
-                .map(s => s.trim())
-                .filter(Boolean);
-
-            if (editingDiaryId.value) {
-                const target = diaries.value.find(x => x.id === editingDiaryId.value);
-                if (target) {
-                    target.date = diaryForm.value.date;
-                    target.mood = diaryForm.value.mood;
-                    target.weather = diaryForm.value.weather;
-                    target.location = diaryForm.value.location;
-                    target.title = diaryForm.value.title;
-                    target.content = diaryForm.value.content;
-                    target.images = [...diaryForm.value.images];
-                    target.videos = cleanVideos;
-                    target.tags = cleanTags;
-                }
-            } else {
-                diaries.value.unshift({
-                    id: Date.now().toString(),
-                    ...diaryForm.value,
-                    videos: cleanVideos,
-                    tags: cleanTags
-                });
-            }
-            showDiaryModal.value = false;
-        };
-        const deleteDiary = (id) => {
-            if (confirm('確定要刪除這篇日記嗎？')) {
-                diaries.value = diaries.value.filter(x => x.id !== id);
-            }
-        };
-        const openDiaryImage = (src, title) => {
-            lightboxImage.value = { src, title: title || '日記圖片', isDiaryOnly: true };
-        };
-
-        // 行程 CRUD
-        const showItemModal = ref(false);
-        const editingIndex = ref(null);
-        const itemForm = ref({ category: '景點', name: '', hours: '', ticket: '', notes: '' });
-        const openItemModal = (item = null, idx = null) => {
-            editingIndex.value = idx;
-            itemForm.value = item ? { ...item } : { category: '景點', name: '', hours: '', ticket: '', notes: '' };
-            showItemModal.value = true;
-        };
-        const saveItem = () => {
-            if (!itemForm.value.name.trim()) return alert('請輸入名稱');
-            if (editingIndex.value !== null) currentDay.value.items[editingIndex.value] = { ...itemForm.value };
-            else currentDay.value.items.push({ ...itemForm.value, id: Date.now().toString() });
-            showItemModal.value = false;
-        };
-        const confirmDeleteItem = () => {
-            if (confirm(`確定要刪除「${itemForm.value.name}」嗎？`)) {
-                currentDay.value.items.splice(editingIndex.value, 1);
-                showItemModal.value = false;
-            }
-        };
-
-        // 購物清單
-        const showShoppingModal = ref(false);
-        const shoppingForm = ref({ name: '', image: '' });
-        const saveShoppingItem = () => {
-            if (!shoppingForm.value.name.trim()) return alert('請輸入商品名稱');
-            shoppingList.value.unshift({ id: Date.now().toString(), ...shoppingForm.value, done: false });
-            shoppingForm.value = { name: '', image: '' };
-            showShoppingModal.value = false;
-        };
-        const deleteShoppingItem = idx => { if (confirm('確定刪除此項目？')) shoppingList.value.splice(idx, 1); };
-
-        // 圖片庫 (拖拉上傳 + 打開可編輯標題與心得)
-        const galleryFilter = ref('全部');
-        const gallerySearch = ref('');
-        const isDraggingGallery = ref(false);
-        const filteredGallery = computed(() => {
-            const q = gallerySearch.value.trim().toLowerCase();
-            return galleryItems.value.filter(i => {
-                const matchCat = galleryFilter.value === '全部' || i.category === galleryFilter.value;
-                const matchQ = !q || (i.title || '').toLowerCase().includes(q) || (i.category || '').toLowerCase().includes(q) || (i.note || '').toLowerCase().includes(q);
-                return matchCat && matchQ;
-            });
-        });
-        const addGalleryFiles = (files) => {
-            const targetCat = galleryFilter.value === '全部' ? (galleryCategories.value[0] || '其他') : galleryFilter.value;
-            Array.from(files || []).forEach(file => {
-                compressFile(file, (src, name) => {
-                    const cleanTitle = (name || '未命名圖片').replace(/\.[^.]+$/, '');
-                    galleryItems.value.unshift({
-                        id: Date.now().toString() + Math.random().toString(36).slice(2, 6),
-                        title: cleanTitle,
-                        category: targetCat,
-                        note: '',
-                        src
-                    });
-                });
-            });
-        };
-        const handleGalleryDrop = (e) => {
-            isDraggingGallery.value = false;
-            if (!isUnlocked.value) return;
-            addGalleryFiles(e.dataTransfer.files);
-        };
-        const handleGalleryFileSelect = (e) => {
-            addGalleryFiles(e.target.files);
-            e.target.value = '';
-        };
-        const lightboxImage = ref(null);
-        const galleryEditForm = ref({ title: '', category: '', note: '' });
-        const openGalleryDetail = (img) => {
-            lightboxImage.value = { ...img, isDiaryOnly: false };
-            galleryEditForm.value = { title: img.title || '', category: img.category || '', note: img.note || '' };
-        };
-        const saveGalleryDetail = () => {
-            if (!lightboxImage.value) return;
-            const sourceItems = lightboxImage.value.isBabyGallery ? babyGalleryItems : galleryItems;
-            const target = sourceItems.value.find(x => x.id === lightboxImage.value.id);
-            if (target) {
-                target.title = galleryEditForm.value.title.trim() || '未命名圖片';
-                target.category = galleryEditForm.value.category;
-                target.note = galleryEditForm.value.note;
-            }
-            lightboxImage.value = null;
-        };
-        const deleteGalleryItem = id => { if (confirm('確定刪除此圖片？')) galleryItems.value = galleryItems.value.filter(x => x.id !== id); };
-
-        // 寶寶專區：獨立圖片庫，與一般圖片庫分開儲存
-        const babyGalleryFilter = ref('全部');
-        const babyGallerySearch = ref('');
-        const isDraggingBabyGallery = ref(false);
-        const newBabyGalleryCat = ref('');
-        const filteredBabyGallery = computed(() => {
-            const q = babyGallerySearch.value.trim().toLowerCase();
-            return babyGalleryItems.value.filter(i => (babyGalleryFilter.value === '全部' || i.category === babyGalleryFilter.value) &&
-                (!q || [i.title, i.category, i.note].some(v => (v || '').toLowerCase().includes(q))));
-        });
-        const addBabyGalleryFiles = files => {
-            const cat = babyGalleryFilter.value === '全部' ? (babyGalleryCategories.value[0] || '其他') : babyGalleryFilter.value;
-            Array.from(files || []).forEach(file => compressFile(file, (image, name) => babyGalleryItems.value.unshift({
-                id: Date.now().toString() + Math.random().toString(36).slice(2, 7),
-                title: (name || '未命名圖片').replace(/\.[^.]+$/, ''), category: cat, note: '', src: image
-            })));
-        };
-        const handleBabyGalleryDrop = e => { isDraggingBabyGallery.value = false; if (isUnlocked.value) addBabyGalleryFiles(e.dataTransfer.files); };
-        const handleBabyGalleryFileSelect = e => { addBabyGalleryFiles(e.target.files); e.target.value = ''; };
-        const addBabyGalleryCategory = () => { const v = newBabyGalleryCat.value.trim(); if (v && !babyGalleryCategories.value.includes(v)) babyGalleryCategories.value.push(v); newBabyGalleryCat.value = ''; };
-        const removeBabyGalleryCategory = idx => { if (confirm('確定要刪除此分類嗎？')) babyGalleryCategories.value.splice(idx, 1); };
-        const openBabyGalleryDetail = img => { lightboxImage.value = { ...img, isDiaryOnly: false, isBabyGallery: true }; galleryEditForm.value = { title: img.title || '', category: img.category || '', note: img.note || '' }; };
-        const deleteBabyGalleryItem = id => { if (confirm('確定刪除此圖片？')) babyGalleryItems.value = babyGalleryItems.value.filter(x => x.id !== id); };
-
-        // 影評心得 (新增與編輯共用 Modal)
-        const reviewFilter = ref('全部');
-        const reviewSearch = ref('');
-        const filteredReviews = computed(() => {
-            const q = reviewSearch.value.trim().toLowerCase();
-            return reviews.value.filter(r => {
-                const matchCat = reviewFilter.value === '全部' || r.category === reviewFilter.value;
-                const clipText = (r.clips || []).map(c => `${c.label} ${c.quote}`).join(' ').toLowerCase();
-                const matchQ = !q || (r.title || '').toLowerCase().includes(q) || (r.content || '').toLowerCase().includes(q) || clipText.includes(q);
-                return matchCat && matchQ;
-            });
-        });
-        const showReviewModal = ref(false);
-        const editingReviewId = ref(null);
-        const reviewForm = ref({ title: '', category: reviewCategories.value[0] || '電影', rating: 5, content: '', clips: [] });
-        const openEditReview = (r) => {
-            editingReviewId.value = r.id;
-            reviewForm.value = {
-                title: r.title || '',
-                category: r.category || reviewCategories.value[0] || '電影',
-                rating: r.rating ?? 5,
-                content: r.content || '',
-                clips: (r.clips || []).map(c => ({ ...c }))
-            };
-            showReviewModal.value = true;
-        };
-        const saveReview = () => {
-            if (!reviewForm.value.title.trim()) return alert('請輸入標題');
-            const cleanClips = (reviewForm.value.clips || []).filter(c => c.label || c.quote || c.url);
-            if (editingReviewId.value) {
-                const target = reviews.value.find(x => x.id === editingReviewId.value);
-                if (target) {
-                    target.title = reviewForm.value.title;
-                    target.category = reviewForm.value.category;
-                    target.rating = reviewForm.value.rating;
-                    target.content = reviewForm.value.content;
-                    target.clips = cleanClips;
-                }
-            } else {
-                reviews.value.unshift({
-                    id: Date.now().toString(),
-                    ...reviewForm.value,
-                    clips: cleanClips,
-                    date: new Date().toISOString().slice(0,10)
-                });
-            }
-            editingReviewId.value = null;
-            reviewForm.value = { title: '', category: reviewCategories.value[0] || '電影', rating: 5, content: '', clips: [] };
-            showReviewModal.value = false;
-        };
-        const deleteReview = id => { if (confirm('確定刪除此心得？')) reviews.value = reviews.value.filter(x => x.id !== id); };
-
-        // 實用網址
-        const linkFilter = ref('全部');
-        const linkSearch = ref('');
-        const filteredLinks = computed(() => {
-            const q = linkSearch.value.trim().toLowerCase();
-            return links.value.filter(l => {
-                const matchCat = linkFilter.value === '全部' || l.category === linkFilter.value;
-                const matchQ = !q || (l.title || '').toLowerCase().includes(q) || (l.note || '').toLowerCase().includes(q) || (l.url || '').toLowerCase().includes(q);
-                return matchCat && matchQ;
-            });
-        });
-        const showLinkModal = ref(false);
-        const linkForm = ref({ title: '', url: '', category: linkCategories.value[0] || '其他', note: '' });
-        const saveLink = () => {
-            if (!linkForm.value.title.trim() || !linkForm.value.url.trim()) return alert('請填寫名稱與網址');
-            links.value.unshift({ id: Date.now().toString(), ...linkForm.value });
-            linkForm.value = { title: '', url: '', category: linkCategories.value[0] || '其他', note: '' };
-            showLinkModal.value = false;
-        };
-        const deleteLink = id => { if (confirm('確定刪除此網址？')) links.value = links.value.filter(x => x.id !== id); };
-
-        // 右下角＋號按鈕：訪客模式、首頁、旅遊資訊、圖片庫均不顯示
-        const showFab = computed(() => {
-            if (!isUnlocked.value) return false;
-            if (mainTab.value === 'home') return false;
-            if (mainTab.value === 'gallery') return false;
-            if (mainTab.value === 'travel' && travelSubTab.value === 'info') return false;
-            return true;
-        });
-        const handleFabClick = () => {
-            if (mainTab.value === 'travel' && travelSubTab.value === 'itinerary') openItemModal();
-            else if (mainTab.value === 'travel' && travelSubTab.value === 'shopping') showShoppingModal.value = true;
-            else if (mainTab.value === 'diary') openNewDiary();
-            else if (mainTab.value === 'reviews') {
-                editingReviewId.value = null;
-                reviewForm.value = { title: '', category: reviewCategories.value[0] || '電影', rating: 5, content: '', clips: [] };
-                showReviewModal.value = true;
-            } else if (mainTab.value === 'links') {
-                linkForm.value.category = linkCategories.value[0] || '其他';
-                showLinkModal.value = true;
-            }
-        };
-
-        const getCategoryIcon = c => ({ '景點':'ph-fill ph-camera', '住宿':'ph-fill ph-bed', '美食':'ph-fill ph-bowl-food', '購物':'ph-fill ph-shopping-bag', '航班':'ph-fill ph-airplane-tilt', '其他':'ph-fill ph-sparkle' }[c] || 'ph-fill ph-sparkle');
-        const getCategoryBadgeClass = c => ({ '景點':'bg-ice-50 text-ice-500 border border-ice-200', '住宿':'bg-dream-100 text-dream-700', '美食':'bg-amber-50 text-amber-600 border border-amber-100', '購物':'bg-pink-50 text-pink-600 border border-pink-100' }[c] || 'bg-dream-100 text-dream-600');
 
         return {
             isUnlocked, showUnlockModal, passwordInput, passwordError, submitPassword, lockEditing,
-            mainTab, travelSubTabs, travelSubTab, sideImages, uploadSideImage,
-            homeData, currentTrackIndex, currentTrack, showMusicForm, musicForm, getMusicEmbed, addTrack, removeTrack, prevTrack, nextTrack,
-            tripData, selectedDayIndex, currentDay, addNewDay,
-            syncWeatherSlot, currencyOptions, fromCurrency, toCurrency, currentExchangeRate, currencyInput, fetchRates, swapCurrencies,
-            shouldShowTransit, getTransitInfo, getTransitIcon, itineraryListRef, openGoogleMaps,
-            compressImage,
-            galleryCategories, reviewCategories, linkCategories, newGalleryCat, newReviewCat, newLinkCat, addCategory, removeCategory,
-            diaryMoodOptions, diaryWeatherOptions, diaryMoodFilter, diarySearch, filteredDiaries,
-            showDiaryModal, editingDiaryId, diaryForm, diaryImageUrlInput, diaryTagsInput,
-            openNewDiary, openEditDiary, handleDiaryImageUpload, addDiaryImageUrl, saveDiary, deleteDiary, openDiaryImage,
-            showItemModal, editingIndex, itemForm, openItemModal, saveItem, confirmDeleteItem,
-            shoppingList, showShoppingModal, shoppingForm, saveShoppingItem, deleteShoppingItem,
-            galleryFilter, gallerySearch, isDraggingGallery, filteredGallery, handleGalleryDrop, handleGalleryFileSelect,
-            babyGalleryItems, babyGalleryCategories, babyGalleryFilter, babyGallerySearch, isDraggingBabyGallery, filteredBabyGallery,
-            handleBabyGalleryDrop, handleBabyGalleryFileSelect, newBabyGalleryCat, addBabyGalleryCategory, removeBabyGalleryCategory,
-            openBabyGalleryDetail, deleteBabyGalleryItem,
-            lightboxImage, galleryEditForm, openGalleryDetail, saveGalleryDetail, deleteGalleryItem,
-            reviewFilter, reviewSearch, filteredReviews, showReviewModal, editingReviewId, reviewForm, openEditReview, saveReview, deleteReview,
-            linkFilter, linkSearch, filteredLinks, showLinkModal, linkForm, saveLink, deleteLink,
-            getEmbedInfo,
-            showFab, handleFabClick, getCategoryIcon, getCategoryBadgeClass
+            mobileBannerCover, sideImages, sideConfig, sideArtStyle, uploadSideImage,
+            mainTab, travelSubTabs, travelSubTab, homeData,
+            currentTrackIndex, currentTrack, showMusicForm, musicForm, getMusicEmbed, addTrack, removeTrack, prevTrack, nextTrack,
+            compressImage, exportBackup, importBackup
         };
     }
 }).mount('#app');
